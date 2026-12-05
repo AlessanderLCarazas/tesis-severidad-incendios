@@ -1,0 +1,52 @@
+memoria antes de videos (sistema con yolo en gpu): comprometida libre 3.91 gb | gpu libre 3962.0 de 4096.0 mib
+calentamiento: 30 fotogramas de FULLY INVOLVED CAR FIRE Point Pleasant Boro New Jersey 8_25_22.mp4
+r 1 |  1920x1080 -> 1920x1080 | 419 fotogramas | 61.1 ms por fotograma sin modelo | 26 s | FULLY INVOLVED CAR FIRE Point Pleasant B
+r 1 |    640x360 -> 640x360 | 500 fotogramas | 26.3 ms por fotograma sin modelo | 14 s | 00e18d86-3389d8dc.mp4
+r 1 |  3840x2160 -> 3840x2160 | 216 fotogramas | 124.1 ms por fotograma sin modelo | 28 s | 13228967_3840_2160_30fps.mp4
+r 1 |    426x240 -> 426x240 | 406 fotogramas | 22.9 ms por fotograma sin modelo | 10 s | 240_F_1670528410_XlsEbjHkmfGeuln5cbplT2e
+r 1 |    700x394 -> 700x394 | 190 fotogramas | 34.2 ms por fotograma sin modelo | 7 s | 700_F_303452063_DBcVYNLVswXUhWRri46wUIq1
+r 1 |  2160x3840 -> 2160x3840 | 308 fotogramas | 213.5 ms por fotograma sin modelo | 67 s | 13269425_2160_3840_30fps.mp4
+r 1 |    640x338 -> 640x338 | 324 fotogramas | 25.7 ms por fotograma sin modelo | 9 s | 2099424839.mp4
+r 1 |    700x370 -> 700x370 | 232 fotogramas | 31.5 ms por fotograma sin modelo | 8 s | 700_F_554170114_8MT8ADwUbsqa9SoMZsAssdcO
+r 1 |  1920x1080 -> 1920x1080 | 555 fotogramas | 59.5 ms por fotograma sin modelo | 34 s | AUTOBRAND LELYSTAD - BRANDWEER - UITRUK 
+r 1 |  3840x2160 -> 3840x2160 | 283 fotogramas | 108.3 ms por fotograma sin modelo | 32 s | 12862954_3840_2160_24fps.mp4
+r 0.9 |  1920x1080 -> 1728x972 | 419 fotogramas | 83.3 ms por fotograma sin modelo | 36 s | FULLY INVOLVED CAR FIRE Point Pleasant B
+r 0.9 |    640x360 -> 576x324 | 500 fotogramas | 25.5 ms por fotograma sin modelo | 13 s | 00e18d86-3389d8dc.mp4
+r 0.9 |  3840x2160 -> 3456x1944 | 216 fotogramas | 185.0 ms por fotograma sin modelo | 41 s | 13228967_3840_2160_30fps.mp4
+r 0.9 |    426x240 -> 383x216 | 406 fotogramas | 21.9 ms por fotograma sin modelo | 9 s | 240_F_1670528410_XlsEbjHkmfGeuln5cbplT2e
+r 0.9 |    700x394 -> 630x354 | 190 fotogramas | 29.5 ms por fotograma sin modelo | 6 s | 700_F_303452063_DBcVYNLVswXUhWRri46wUIq1
+r 0.9 |  2160x3840 -> 1944x3456 | 308 fotogramas | 241.7 ms por fotograma sin modelo | 75 s | 13269425_2160_3840_30fps.mp4
+r 0.9 |    640x338 -> 576x304 | 324 fotogramas | 26.9 ms por fotograma sin modelo | 9 s | 2099424839.mp4
+r 0.9 |    700x370 -> 630x333 | 232 fotogramas | 29.2 ms por fotograma sin modelo | 7 s | 700_F_554170114_8MT8ADwUbsqa9SoMZsAssdcO
+r 0.9 |  1920x1080 -> 1728x972 | 555 fotogramas | 85.3 ms por fotograma sin modelo | 48 s | AUTOBRAND LELYSTAD - BRANDWEER - UITRUK 
+r 0.9 |  3840x2160 -> 3456x1944 | 283 fotogramas | 160.2 ms por fotograma sin modelo | 46 s | 12862954_3840_2160_24fps.mp4
+r 0.8 |  1920x1080 -> 1536x864 | 419 fotogramas | 68.9 ms por fotograma sin modelo | 30 s | FULLY INVOLVED CAR FIRE Point Pleasant B
+r 0.8 |    640x360 -> 512x288 | 500 fotogramas | 23.2 ms por fotograma sin modelo | 12 s | 00e18d86-3389d8dc.mp4
+r 0.8 |  3840x2160 -> 3072x1728 | 216 fotogramas | 165.5 ms por fotograma sin modelo | 36 s | 13228967_3840_2160_30fps.mp4
+r 0.8 |    426x240 -> 340x192 | 406 fotogramas | 23.5 ms por fotograma sin modelo | 10 s | 240_F_1670528410_XlsEbjHkmfGeuln5cbplT2e
+r 0.8 |    700x394 -> 560x315 | 190 fotogramas | 28.0 ms por fotograma sin modelo | 6 s | 700_F_303452063_DBcVYNLVswXUhWRri46wUIq1
+r 0.8 |  2160x3840 -> 1728x3072 | 308 fotogramas | 224.9 ms por fotograma sin modelo | 70 s | 13269425_2160_3840_30fps.mp4
+r 0.8 |    640x338 -> 512x270 | 324 fotogramas | 22.5 ms por fotograma sin modelo | 8 s | 2099424839.mp4
+r 0.8 |    700x370 -> 560x296 | 232 fotogramas | 25.8 ms por fotograma sin modelo | 6 s | 700_F_554170114_8MT8ADwUbsqa9SoMZsAssdcO
+r 0.8 |  1920x1080 -> 1536x864 | 555 fotogramas | 79.4 ms por fotograma sin modelo | 45 s | AUTOBRAND LELYSTAD - BRANDWEER - UITRUK 
+r 0.8 |  3840x2160 -> 3072x1728 | 283 fotogramas | 135.3 ms por fotograma sin modelo | 39 s | 12862954_3840_2160_24fps.mp4
+r 0.7 |  1920x1080 -> 1344x756 | 419 fotogramas | 73.7 ms por fotograma sin modelo | 32 s | FULLY INVOLVED CAR FIRE Point Pleasant B
+r 0.7 |    640x360 -> 448x251 | 500 fotogramas | 25.1 ms por fotograma sin modelo | 13 s | 00e18d86-3389d8dc.mp4
+r 0.7 |  3840x2160 -> 2688x1512 | 216 fotogramas | 150.6 ms por fotograma sin modelo | 33 s | 13228967_3840_2160_30fps.mp4
+r 0.7 |    426x240 -> 298x168 | 406 fotogramas | 19.5 ms por fotograma sin modelo | 8 s | 240_F_1670528410_XlsEbjHkmfGeuln5cbplT2e
+r 0.7 |    700x394 -> 489x275 | 190 fotogramas | 25.2 ms por fotograma sin modelo | 5 s | 700_F_303452063_DBcVYNLVswXUhWRri46wUIq1
+r 0.7 |  2160x3840 -> 1512x2688 | 308 fotogramas | 214.2 ms por fotograma sin modelo | 67 s | 13269425_2160_3840_30fps.mp4
+r 0.7 |    640x338 -> 448x236 | 324 fotogramas | 20.7 ms por fotograma sin modelo | 7 s | 2099424839.mp4
+r 0.7 |    700x370 -> 489x259 | 232 fotogramas | 26.3 ms por fotograma sin modelo | 6 s | 700_F_554170114_8MT8ADwUbsqa9SoMZsAssdcO
+r 0.7 |  1920x1080 -> 1344x756 | 555 fotogramas | 75.6 ms por fotograma sin modelo | 43 s | AUTOBRAND LELYSTAD - BRANDWEER - UITRUK 
+r 0.7 |  3840x2160 -> 2688x1512 | 283 fotogramas | 136.0 ms por fotograma sin modelo | 39 s | 12862954_3840_2160_24fps.mp4
+r 0.5 |  1920x1080 -> 960x540 | 419 fotogramas | 66.0 ms por fotograma sin modelo | 28 s | FULLY INVOLVED CAR FIRE Point Pleasant B
+r 0.5 |    640x360 -> 320x180 | 500 fotogramas | 20.8 ms por fotograma sin modelo | 11 s | 00e18d86-3389d8dc.mp4
+r 0.5 |  3840x2160 -> 1920x1080 | 216 fotogramas | 121.1 ms por fotograma sin modelo | 27 s | 13228967_3840_2160_30fps.mp4
+r 0.5 |    426x240 -> 213x120 | 406 fotogramas | 18.5 ms por fotograma sin modelo | 8 s | 240_F_1670528410_XlsEbjHkmfGeuln5cbplT2e
+r 0.5 |    700x394 -> 350x197 | 190 fotogramas | 21.8 ms por fotograma sin modelo | 4 s | 700_F_303452063_DBcVYNLVswXUhWRri46wUIq1
+r 0.5 |  2160x3840 -> 1080x1920 | 308 fotogramas | 203.7 ms por fotograma sin modelo | 63 s | 13269425_2160_3840_30fps.mp4
+r 0.5 |    640x338 -> 320x169 | 324 fotogramas | 17.9 ms por fotograma sin modelo | 6 s | 2099424839.mp4
+r 0.5 |    700x370 -> 350x185 | 232 fotogramas | 19.9 ms por fotograma sin modelo | 5 s | 700_F_554170114_8MT8ADwUbsqa9SoMZsAssdcO
+r 0.5 |  1920x1080 -> 960x540 | 555 fotogramas | 65.6 ms por fotograma sin modelo | 37 s | AUTOBRAND LELYSTAD - BRANDWEER - UITRUK 
+r 0.5 |  3840x2160 -> 1920x1080 | 283 fotogramas | 109.0 ms por fotograma sin modelo | 32 s | 12862954_3840_2160_24fps.mp4

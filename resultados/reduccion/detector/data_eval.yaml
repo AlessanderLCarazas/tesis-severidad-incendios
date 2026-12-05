@@ -1,0 +1,6 @@
+path: D:/UNSA/CURSOS/5to Año/2do Semestre/PFC 3/DetectiumFire/FASDD_yolo
+train: D:/UNSA/CURSOS/5to Año/2do Semestre/PFC 3/DetectiumFire/resultados/reduccion/detector/entrenamiento_0.03.txt
+val: images/val_mini5000
+names:
+  0: fuego
+  1: humo

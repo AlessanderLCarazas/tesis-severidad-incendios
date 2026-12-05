@@ -1,0 +1,231 @@
+{
+ "videos": [
+  {
+   "archivo": "FULLY INVOLVED CAR FIRE Point Pleasant Boro New Jersey 8_25_22.mp4",
+   "resolucion": "1920x1080",
+   "fps": "30.0",
+   "duracion_s": "41.9",
+   "tipo": "incontrolado"
+  },
+  {
+   "archivo": "00e18d86-3389d8dc.mp4",
+   "resolucion": "640x360",
+   "fps": "30.0",
+   "duracion_s": "50.0",
+   "tipo": "controlado"
+  },
+  {
+   "archivo": "13228967_3840_2160_30fps.mp4",
+   "resolucion": "3840x2160",
+   "fps": "29.97",
+   "duracion_s": "21.59",
+   "tipo": "incipiente_a_incontrolado"
+  },
+  {
+   "archivo": "240_F_1670528410_XlsEbjHkmfGeuln5cbplT2e43f0Kl6VL_ST.mp4",
+   "resolucion": "426x240",
+   "fps": "29.97",
+   "duracion_s": "40.61",
+   "tipo": "incontrolado"
+  },
+  {
+   "archivo": "700_F_303452063_DBcVYNLVswXUhWRri46wUIq1tKnt1lG5_ST.mp4",
+   "resolucion": "700x394",
+   "fps": "30.0",
+   "duracion_s": "18.93",
+   "tipo": "controlado"
+  },
+  {
+   "archivo": "13269425_2160_3840_30fps.mp4",
+   "resolucion": "2160x3840",
+   "fps": "30.0",
+   "duracion_s": "30.77",
+   "tipo": "controlado"
+  },
+  {
+   "archivo": "2099424839.mp4",
+   "resolucion": "640x338",
+   "fps": "30.0",
+   "duracion_s": "32.4",
+   "tipo": "controlado"
+  },
+  {
+   "archivo": "700_F_554170114_8MT8ADwUbsqa9SoMZsAssdcOdP2vtXCS_ST.mp4",
+   "resolucion": "700x370",
+   "fps": "59.94",
+   "duracion_s": "23.14",
+   "tipo": "controlado"
+  },
+  {
+   "archivo": "AUTOBRAND LELYSTAD - BRANDWEER - UITRUK - PRIO 1.mp4",
+   "resolucion": "1920x1080",
+   "fps": "30.0",
+   "duracion_s": "55.5",
+   "tipo": "incipiente"
+  },
+  {
+   "archivo": "12862954_3840_2160_24fps.mp4",
+   "resolucion": "3840x2160",
+   "fps": "23.98",
+   "duracion_s": "28.24",
+   "tipo": "incontrolado"
+  }
+ ],
+ "filas": [
+  {
+   "reduccion": 1.0,
+   "fotogramas": 3433,
+   "ms_lectura": 5.7577461404250485,
+   "ms_camara": 32.83773705220357,
+   "ms_yolo": 25.454116166738203,
+   "ms_seguimiento": 1.2188856102611778,
+   "ms_descriptores": 0.4082614621877271,
+   "ms_vector": 0.276107690046976,
+   "ms_modelo": 0.4420890282209002,
+   "ms_decision": 0.011255947219436034,
+   "ms_total": 66.40619909730304,
+   "det_fuego_conf01": 11134,
+   "det_humo_conf01": 2471,
+   "det_fuego_conf025": 5062,
+   "det_humo_conf025": 1285,
+   "dif_media_vector": 0.0,
+   "dif_p95_vector": 0.0,
+   "fotogramas_alineados": true,
+   "tramos": 11,
+   "f1_por_semilla": {
+    "cfc_s42": 0.91436270288137,
+    "cfc_s43": 0.7069146482197918,
+    "cfc_s44": 0.7192673216588276
+   },
+   "f1_media": 0.7801815575866632,
+   "kappa_media": 0.7976008575413632
+  },
+  {
+   "reduccion": 0.9,
+   "fotogramas": 3433,
+   "ms_lectura": 12.236081590524194,
+   "ms_camara": 37.75163868346143,
+   "ms_yolo": 30.973424963606494,
+   "ms_seguimiento": 1.2644384212327275,
+   "ms_descriptores": 0.4268728810132739,
+   "ms_vector": 0.28217666756717513,
+   "ms_modelo": 0.45951176803816424,
+   "ms_decision": 0.011746499671483925,
+   "ms_total": 83.40589147511494,
+   "det_fuego_conf01": 10758,
+   "det_humo_conf01": 2434,
+   "det_fuego_conf025": 4954,
+   "det_humo_conf025": 1269,
+   "dif_media_vector": 0.07787235081195831,
+   "dif_p95_vector": 0.3291602969169615,
+   "fotogramas_alineados": true,
+   "tramos": 11,
+   "f1_por_semilla": {
+    "cfc_s42": 0.9213703805104302,
+    "cfc_s43": 0.6692303385480413,
+    "cfc_s44": 0.5815787424855416
+   },
+   "f1_media": 0.724059820514671,
+   "kappa_media": 0.7444333052456097
+  },
+  {
+   "reduccion": 0.8,
+   "fotogramas": 3433,
+   "ms_lectura": 11.106323944047134,
+   "ms_camara": 33.593150830151714,
+   "ms_yolo": 27.92431695306128,
+   "ms_seguimiento": 1.2425695018329883,
+   "ms_descriptores": 0.4158913193706927,
+   "ms_vector": 0.28088016325565573,
+   "ms_modelo": 0.4515311000847879,
+   "ms_decision": 0.011512855604168974,
+   "ms_total": 75.02617666740842,
+   "det_fuego_conf01": 10683,
+   "det_humo_conf01": 2427,
+   "det_fuego_conf025": 4940,
+   "det_humo_conf025": 1264,
+   "dif_media_vector": 0.07481413334608078,
+   "dif_p95_vector": 0.33867514729499804,
+   "fotogramas_alineados": true,
+   "tramos": 11,
+   "f1_por_semilla": {
+    "cfc_s42": 0.9172550417729596,
+    "cfc_s43": 0.6283309283309283,
+    "cfc_s44": 0.6497342578496386
+   },
+   "f1_media": 0.7317734093178422,
+   "kappa_media": 0.7672722929194761
+  },
+  {
+   "reduccion": 0.7,
+   "fotogramas": 3433,
+   "ms_lectura": 10.775919050249914,
+   "ms_camara": 32.32399729098844,
+   "ms_yolo": 27.125035275368866,
+   "ms_seguimiento": 1.2621253131038463,
+   "ms_descriptores": 0.4254392075299877,
+   "ms_vector": 0.28535406355701465,
+   "ms_modelo": 0.4610497620766541,
+   "ms_decision": 0.011835207279168137,
+   "ms_total": 72.6707551701539,
+   "det_fuego_conf01": 10602,
+   "det_humo_conf01": 2419,
+   "det_fuego_conf025": 4925,
+   "det_humo_conf025": 1256,
+   "dif_media_vector": 0.07879067957401276,
+   "dif_p95_vector": 0.34164098501205387,
+   "fotogramas_alineados": true,
+   "tramos": 11,
+   "f1_por_semilla": {
+    "cfc_s42": 0.9255535482786629,
+    "cfc_s43": 0.6212011300246595,
+    "cfc_s44": 0.6261661333945109
+   },
+   "f1_media": 0.7243069372326111,
+   "kappa_media": 0.7618084276262972
+  },
+  {
+   "reduccion": 0.5,
+   "fotogramas": 3433,
+   "ms_lectura": 8.36548913483991,
+   "ms_camara": 27.592231896386487,
+   "ms_yolo": 25.157915642346158,
+   "ms_seguimiento": 1.207282784714833,
+   "ms_descriptores": 0.40937221076302455,
+   "ms_vector": 0.27712694440689317,
+   "ms_modelo": 0.4511379842560152,
+   "ms_decision": 0.01144252844586495,
+   "ms_total": 63.47199912615918,
+   "det_fuego_conf01": 10121,
+   "det_humo_conf01": 2280,
+   "det_fuego_conf025": 4742,
+   "det_humo_conf025": 1222,
+   "dif_media_vector": 0.0918835923075676,
+   "dif_p95_vector": 0.4117300033569333,
+   "fotogramas_alineados": true,
+   "tramos": 11,
+   "f1_por_semilla": {
+    "cfc_s42": 0.91436270288137,
+    "cfc_s43": 0.6692303385480413,
+    "cfc_s44": 0.6771613334150972
+   },
+   "f1_media": 0.7535847916148363,
+   "kappa_media": 0.7796918022306608
+  }
+ ],
+ "control_r1_contra_congeladas": {
+  "cfc_s42": {
+   "congelada": 0.91436270288137,
+   "vivo_r1": 0.91436270288137
+  },
+  "cfc_s43": {
+   "congelada": 0.7069146482197918,
+   "vivo_r1": 0.7069146482197918
+  },
+  "cfc_s44": {
+   "congelada": 0.7192673216588276,
+   "vivo_r1": 0.7192673216588276
+  }
+ },
+ "fotogramas_congelados": 3433
+}

@@ -1,0 +1,11 @@
+{"compromiso_libre_gb": 3.31, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "detector img640"}
+{"compromiso_libre_gb": 4.43, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "detector img640"}
+{"compromiso_libre_gb": 4.12, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "detector img640"}
+{"compromiso_libre_gb": 7.25, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "detector img576"}
+{"compromiso_libre_gb": 5.09, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "detector img512"}
+{"compromiso_libre_gb": 4.98, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "detector img448"}
+{"compromiso_libre_gb": 3.81, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "videos (sistema con yolo en gpu)"}
+{"compromiso_libre_gb": 1.93, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "videos (sistema con yolo en gpu)"}
+{"compromiso_libre_gb": 3.91, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "videos (sistema con yolo en gpu)"}
+{"compromiso_libre_gb": 4.02, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "cfc cuda lote 32"}
+{"compromiso_libre_gb": 4.3, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "cfc cuda lote 256"}

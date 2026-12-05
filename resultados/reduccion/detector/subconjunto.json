@@ -1,0 +1,9 @@
+{
+ "imagenes_entrenamiento": 53593,
+ "fraccion": 0.03,
+ "elegidas": 1608,
+ "negativas_negdf": 194,
+ "semilla": 42,
+ "val_eval": 5000,
+ "val_minima_entrenamiento": 16
+}

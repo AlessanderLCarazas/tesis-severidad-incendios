@@ -1,0 +1,26 @@
+{
+ "reduccion": 0.8,
+ "imgsz": 512,
+ "epocas": 3,
+ "s_por_epoca": [
+  102.87950820000697,
+  101.58879109999543,
+  101.84091649999755
+ ],
+ "s_por_epoca_media": 102.10307193333331,
+ "s_entrenamiento_total": 323.1412350000028,
+ "s_validacion_5000": 65.0077025999999,
+ "map50": 0.3451292842206016,
+ "map50_95": 0.14880142854449346,
+ "map50_fuego": 0.3103241278686476,
+ "map50_humo": 0.37993444057255554,
+ "memoria_gpu_reservada_max_mib_entrenamiento": 1544.0,
+ "imagenes_val": null,
+ "pesos_evaluados": "resultados/reduccion/detector/corridas/img512/weights/last.pt",
+ "ms_por_imagen_val": {
+  "preprocess": 0.48148152000067057,
+  "inference": 4.630777280006441,
+  "loss": 0.0006857600004877895,
+  "postprocess": 1.0473431200109191
+ }
+}

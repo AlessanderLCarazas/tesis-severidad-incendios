@@ -1,0 +1,46 @@
+{
+ "dispositivo": "cuda",
+ "lote": 256,
+ "epocas": 3,
+ "pasos_por_epoca": 5,
+ "ventanas_entrenamiento": 1267,
+ "hilos_cpu": 8,
+ "tasa": 0.001,
+ "factor_incipiente": 1.0,
+ "unidades": 64,
+ "s_carga": 1.423102899992955,
+ "s_entrenamiento": 9.20577110000886,
+ "s_validacion": 4.75324510000064,
+ "s_total": 15.382631899992703,
+ "f1_ultima_epoca": 0.4237204425615415,
+ "f1_mejor_epoca": 0.4237204425615415,
+ "kappa_ultima_epoca": 0.3540403044612055,
+ "epocas_detalle": [
+  {
+   "epoca": 1,
+   "s_entrenamiento": 3.169930199990631,
+   "s_validacion": 1.5534378000011202,
+   "f1_escena": 0.3882370586134152,
+   "kappa": 0.23819469327126164,
+   "perdida_val": 3.3697607810085426
+  },
+  {
+   "epoca": 2,
+   "s_entrenamiento": 2.9588579000119353,
+   "s_validacion": 1.5423679999948945,
+   "f1_escena": 0.42139712401679175,
+   "kappa": 0.34329739445404317,
+   "perdida_val": 3.3086266991665525
+  },
+  {
+   "epoca": 3,
+   "s_entrenamiento": 3.076983000006294,
+   "s_validacion": 1.6574393000046257,
+   "f1_escena": 0.4237204425615415,
+   "kappa": 0.3540403044612055,
+   "perdida_val": 3.2904780732234866
+  }
+ ],
+ "memoria_gpu_reservada_max_mib": 418.0,
+ "pesos_guardados": false
+}
