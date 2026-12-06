@@ -1,0 +1,149 @@
+{
+ "fecha": "2026-12-06",
+ "ventanas": {
+  "entrenamiento": 1842,
+  "validacion": 208
+ },
+ "modelos": {
+  "cfc": {
+   "config": "cfc_l256_t0.001_u64_f1.5",
+   "mejor_epoca_por_semilla": {
+    "42": 75,
+    "43": 77,
+    "44": 32,
+    "45": 43,
+    "46": 57
+   },
+   "epocas_corridas_por_semilla": {
+    "42": 95,
+    "43": 97,
+    "44": 52,
+    "45": 63,
+    "46": 77
+   },
+   "mediana": 57.0,
+   "media": 56.8,
+   "min": 32,
+   "max": 77,
+   "epocas_elegidas": 57,
+   "regla": "mediana de la mejor epoca de las 5 semillas (f1 de escena suavizado con 3 epocas)",
+   "control_curva_media": {
+    "epocas_comunes": 52,
+    "argmax": 32,
+    "f1_suavizado_medio_max": 0.5244333333333333,
+    "f1_suavizado_medio_en_elegida": null
+   },
+   "lote": 256,
+   "pasos_por_epoca_entrenamiento": 8,
+   "pasos_por_epoca_entrenamiento_validacion": 9,
+   "pasos_totales": 456,
+   "epocas_mismos_pasos_entrenamiento_validacion": 50.666666666666664,
+   "plan_tasa": "coseno con t_max = 120 epocas (como en el ajuste)"
+  },
+  "gru": {
+   "config": "gru_l32_t0.003_u64_f1",
+   "mejor_epoca_por_semilla": {
+    "42": 53,
+    "43": 15,
+    "44": 5,
+    "45": 11,
+    "46": 22
+   },
+   "epocas_corridas_por_semilla": {
+    "42": 73,
+    "43": 35,
+    "44": 25,
+    "45": 31,
+    "46": 43
+   },
+   "mediana": 15.0,
+   "media": 21.2,
+   "min": 5,
+   "max": 53,
+   "epocas_elegidas": 15,
+   "regla": "mediana de la mejor epoca de las 5 semillas (f1 de escena suavizado con 3 epocas)",
+   "control_curva_media": {
+    "epocas_comunes": 25,
+    "argmax": 20,
+    "f1_suavizado_medio_max": 0.5617825333333333,
+    "f1_suavizado_medio_en_elegida": 0.5586694666666666
+   },
+   "lote": 32,
+   "pasos_por_epoca_entrenamiento": 58,
+   "pasos_por_epoca_entrenamiento_validacion": 65,
+   "pasos_totales": 870,
+   "epocas_mismos_pasos_entrenamiento_validacion": 13.384615384615385,
+   "plan_tasa": "coseno con t_max = 120 epocas (como en el ajuste)"
+  },
+  "lstm": {
+   "config": "lstm_l32_t0.001_u64_f1.5",
+   "mejor_epoca_por_semilla": {
+    "42": 67,
+    "43": 17,
+    "44": 29,
+    "45": 5,
+    "46": 10
+   },
+   "epocas_corridas_por_semilla": {
+    "42": 87,
+    "43": 37,
+    "44": 49,
+    "45": 25,
+    "46": 30
+   },
+   "mediana": 17.0,
+   "media": 25.6,
+   "min": 5,
+   "max": 67,
+   "epocas_elegidas": 17,
+   "regla": "mediana de la mejor epoca de las 5 semillas (f1 de escena suavizado con 3 epocas)",
+   "control_curva_media": {
+    "epocas_comunes": 25,
+    "argmax": 5,
+    "f1_suavizado_medio_max": 0.5038246,
+    "f1_suavizado_medio_en_elegida": 0.4988938666666667
+   },
+   "lote": 32,
+   "pasos_por_epoca_entrenamiento": 58,
+   "pasos_por_epoca_entrenamiento_validacion": 65,
+   "pasos_totales": 986,
+   "epocas_mismos_pasos_entrenamiento_validacion": 15.169230769230769,
+   "plan_tasa": "coseno con t_max = 120 epocas (como en el ajuste)"
+  },
+  "mamba": {
+   "config": "mamba_l32_t0.003_u128_f1",
+   "mejor_epoca_por_semilla": {
+    "42": 56,
+    "43": 43,
+    "44": 43,
+    "45": 17,
+    "46": 12
+   },
+   "epocas_corridas_por_semilla": {
+    "42": 76,
+    "43": 63,
+    "44": 63,
+    "45": 37,
+    "46": 32
+   },
+   "mediana": 43.0,
+   "media": 34.2,
+   "min": 12,
+   "max": 56,
+   "epocas_elegidas": 43,
+   "regla": "mediana de la mejor epoca de las 5 semillas (f1 de escena suavizado con 3 epocas)",
+   "control_curva_media": {
+    "epocas_comunes": 32,
+    "argmax": 29,
+    "f1_suavizado_medio_max": 0.5745659333333333,
+    "f1_suavizado_medio_en_elegida": null
+   },
+   "lote": 32,
+   "pasos_por_epoca_entrenamiento": 58,
+   "pasos_por_epoca_entrenamiento_validacion": 65,
+   "pasos_totales": 2494,
+   "epocas_mismos_pasos_entrenamiento_validacion": 38.36923076923077,
+   "plan_tasa": "coseno con t_max = 120 epocas (como en el ajuste)"
+  }
+ }
+}

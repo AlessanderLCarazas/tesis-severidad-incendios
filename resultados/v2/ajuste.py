@@ -224,22 +224,43 @@ def modo_uno(a):
           f"(suavizado {suave[mejor]:.4f}){extra} | {resumen['s_total'] / 60:.1f} min", flush=True)
 
 
+def ejecutar(cmd, registro, cabecera):
+    os.makedirs(os.path.dirname(registro), exist_ok=True)
+    entorno = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1")
+    with open(registro, "a", encoding="utf-8") as log:
+        log.write(cabecera + "\n")
+        p = subprocess.Popen(cmd, cwd=RAIZ, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=entorno, encoding="utf-8", errors="replace")
+        for linea in p.stdout:
+            print(linea, end="", flush=True)
+            log.write(linea)
+            log.flush()
+        return p.wait()
+
+
 def correr(config, semilla, a, extra=()):
     from comun import revisar_memoria
     nombre = f"{config}_s{semilla}"
     if leer_json(os.path.join(SALIDA, "corridas", nombre, "metricas.json")):
         print(f"{nombre}: ya hecho")
         return
-    try:
-        revisar_memoria(nombre, a.min_libre_gb, MEMORIA)
-    except SystemExit:
-        print("alto por memoria: libera memoria y vuelve a correr el mismo comando; sigue donde quedo", flush=True)
-        raise SystemExit(3)
-    cmd = [sys.executable, "-B", os.path.abspath(__file__), "uno", "--config", config, "--semilla", str(semilla), "--epocas_max", str(a.epocas_max),
-           "--paciencia", str(a.paciencia), "--salida", os.path.join(SALIDA, "corridas"), "--pesos", os.path.join(PESOS, "corridas")] + list(extra)
-    r = subprocess.run(cmd, cwd=RAIZ)
-    if r.returncode != 0:
-        raise SystemExit(f"fallo {nombre} (codigo {r.returncode}); vuelve a correr el mismo comando para reintentar")
+    cmd = [sys.executable, "-X", "faulthandler", "-B", os.path.abspath(__file__), "uno", "--config", config, "--semilla", str(semilla),
+           "--epocas_max", str(a.epocas_max), "--paciencia", str(a.paciencia), "--salida", os.path.join(SALIDA, "corridas"),
+           "--pesos", os.path.join(PESOS, "corridas")] + list(extra)
+    for intento in range(1, a.reintentos + 2):
+        try:
+            revisar_memoria(nombre, a.min_libre_gb, MEMORIA)
+        except SystemExit:
+            print("alto por memoria: libera memoria y vuelve a correr el mismo comando; sigue donde quedo", flush=True)
+            raise SystemExit(3)
+        inicio = time.strftime("%Y-%m-%d %H:%M:%S")
+        codigo = ejecutar(cmd, os.path.join(PESOS, "registros", f"{nombre}.txt"), f"=== intento {intento} | {inicio}")
+        if codigo == 0:
+            return
+        with open(os.path.join(SALIDA, "fallos.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps({"corrida": nombre, "intento": intento, "codigo": codigo, "inicio": inicio}) + "\n")
+        print(f"fallo {nombre} (codigo {codigo}) en el intento {intento} de {a.reintentos + 1}", flush=True)
+        time.sleep(15)
+    raise SystemExit(f"fallo {nombre} {a.reintentos + 1} veces; vuelve a correr el mismo comando para reintentar")
 
 
 def elegir():
@@ -344,6 +365,7 @@ def main():
     p.add_argument("--medicion", default=os.path.join(PESOS, "medicion"))
     p.add_argument("--epocas_medir", type=int, default=2)
     p.add_argument("--min_libre_gb", type=float, default=3.5)
+    p.add_argument("--reintentos", type=int, default=2)
     a = p.parse_args()
     if a.modo == "plan":
         for n in rejilla():

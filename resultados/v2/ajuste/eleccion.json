@@ -1,0 +1,57 @@
+{
+ "cfc": {
+  "config": "cfc_l256_t0.001_u64_f1.5",
+  "f1_final_s42": 0.5629567912785155,
+  "regla": "mayor f1 final en validacion con la semilla 42 (desempate: f1 suavizado y luego menos parametros)",
+  "candidatas": {
+   "cfc_l256_t0.001_u64_f1.5": 0.5629567912785155,
+   "cfc_l256_t0.001_u64_f1": 0.5564642458613268,
+   "cfc_l256_t0.01_u64_f1": 0.5483839075268241,
+   "cfc_l32_t0.001_u64_f1": 0.5344105100580282,
+   "cfc_l256_t0.003_u128_f1.5": 0.5006120461255849,
+   "cfc_l256_t0.001_u128_f1": 0.49829428627595845,
+   "cfc_l256_t0.003_u64_f1.5": 0.4891364986555026,
+   "cfc_l256_t0.003_u128_f1": 0.47975223579198945,
+   "cfc_l256_t0.001_u128_f1.5": 0.47950046687563336,
+   "cfc_l256_t0.003_u64_f1": 0.4694051349197375,
+   "cfc_l256_t0.01_u64_f1.5": 0.44792409520117626,
+   "cfc_l256_t0.01_u128_f1.5": 0.4360168364780219,
+   "cfc_l256_t0.01_u128_f1": 0.40898515769944344
+  }
+ },
+ "gru": {
+  "config": "gru_l32_t0.003_u64_f1",
+  "f1_final_s42": 0.6240360178841917,
+  "regla": "mayor f1 final en validacion con la semilla 42 (desempate: f1 suavizado y luego menos parametros)",
+  "candidatas": {
+   "gru_l32_t0.003_u64_f1": 0.6240360178841917,
+   "gru_l32_t0.003_u64_f2": 0.6139250433120315,
+   "gru_l32_t0.003_u64_f1.5": 0.5623906236573771,
+   "gru_l32_t0.003_u128_f1": 0.561812343909785,
+   "gru_l32_t0.003_u128_f1.5": 0.5555047523719384
+  }
+ },
+ "lstm": {
+  "config": "lstm_l32_t0.001_u64_f1.5",
+  "f1_final_s42": 0.616141160563109,
+  "regla": "mayor f1 final en validacion con la semilla 42 (desempate: f1 suavizado y luego menos parametros)",
+  "candidatas": {
+   "lstm_l32_t0.001_u64_f1.5": 0.616141160563109,
+   "lstm_l32_t0.001_u64_f1": 0.5486126061600366,
+   "lstm_l32_t0.001_u128_f1.5": 0.538245052461496,
+   "lstm_l32_t0.001_u128_f1": 0.5126279337851957
+  }
+ },
+ "mamba": {
+  "config": "mamba_l32_t0.003_u128_f1",
+  "f1_final_s42": 0.633697064705595,
+  "regla": "mayor f1 final en validacion con la semilla 42 (desempate: f1 suavizado y luego menos parametros)",
+  "candidatas": {
+   "mamba_l32_t0.003_u128_f1": 0.633697064705595,
+   "mamba_l32_t0.003_u64_f2": 0.6195445733503001,
+   "mamba_l32_t0.003_u128_f1.5": 0.575213144834556,
+   "mamba_l32_t0.003_u64_f1.5": 0.5528222199745718,
+   "mamba_l32_t0.003_u64_f1": 0.5251622684306966
+  }
+ }
+}

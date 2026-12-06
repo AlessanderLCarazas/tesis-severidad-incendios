@@ -1,0 +1,122 @@
+[
+ {
+  "corrida": "cfc_s42",
+  "registrado": 0.5153370100549571,
+  "recalculado_metas_v1": 0.5153370100549571,
+  "igual": true
+ },
+ {
+  "corrida": "cfc_s43",
+  "registrado": 0.5322182526896914,
+  "recalculado_metas_v1": 0.5322182526896914,
+  "igual": true
+ },
+ {
+  "corrida": "cfc_s44",
+  "registrado": 0.561407157178386,
+  "recalculado_metas_v1": 0.561407157178386,
+  "igual": true
+ },
+ {
+  "corrida": "cfc_s45",
+  "registrado": 0.5622520472794409,
+  "recalculado_metas_v1": 0.5622520472794409,
+  "igual": true
+ },
+ {
+  "corrida": "cfc_s46",
+  "registrado": 0.5255407922810974,
+  "recalculado_metas_v1": 0.5255407922810974,
+  "igual": true
+ },
+ {
+  "corrida": "gru_s42",
+  "registrado": 0.6411246946759295,
+  "recalculado_metas_v1": 0.6411246946759295,
+  "igual": true
+ },
+ {
+  "corrida": "gru_s43",
+  "registrado": 0.6299382486676716,
+  "recalculado_metas_v1": 0.6299382486676716,
+  "igual": true
+ },
+ {
+  "corrida": "gru_s44",
+  "registrado": 0.65259579837995,
+  "recalculado_metas_v1": 0.65259579837995,
+  "igual": true
+ },
+ {
+  "corrida": "gru_s45",
+  "registrado": 0.5828934749869986,
+  "recalculado_metas_v1": 0.5828934749869986,
+  "igual": true
+ },
+ {
+  "corrida": "gru_s46",
+  "registrado": 0.5612215160638145,
+  "recalculado_metas_v1": 0.5612215160638145,
+  "igual": true
+ },
+ {
+  "corrida": "lstm_s42",
+  "registrado": 0.48734642410518897,
+  "recalculado_metas_v1": 0.48734642410518897,
+  "igual": true
+ },
+ {
+  "corrida": "lstm_s43",
+  "registrado": 0.5513143237938153,
+  "recalculado_metas_v1": 0.5513143237938153,
+  "igual": true
+ },
+ {
+  "corrida": "lstm_s44",
+  "registrado": 0.6055478901120362,
+  "recalculado_metas_v1": 0.6055478901120362,
+  "igual": true
+ },
+ {
+  "corrida": "lstm_s45",
+  "registrado": 0.5359343235475432,
+  "recalculado_metas_v1": 0.5359343235475432,
+  "igual": true
+ },
+ {
+  "corrida": "lstm_s46",
+  "registrado": 0.543122180680451,
+  "recalculado_metas_v1": 0.543122180680451,
+  "igual": true
+ },
+ {
+  "corrida": "mamba_s42",
+  "registrado": 0.517246799579468,
+  "recalculado_metas_v1": 0.517246799579468,
+  "igual": true
+ },
+ {
+  "corrida": "mamba_s43",
+  "registrado": 0.6296644373505339,
+  "recalculado_metas_v1": 0.6296644373505339,
+  "igual": true
+ },
+ {
+  "corrida": "mamba_s44",
+  "registrado": 0.5431283271845113,
+  "recalculado_metas_v1": 0.5431283271845113,
+  "igual": true
+ },
+ {
+  "corrida": "mamba_s45",
+  "registrado": 0.5476196430729949,
+  "recalculado_metas_v1": 0.5476196430729949,
+  "igual": true
+ },
+ {
+  "corrida": "mamba_s46",
+  "registrado": 0.5780994855504797,
+  "recalculado_metas_v1": 0.5780994855504797,
+  "igual": true
+ }
+]

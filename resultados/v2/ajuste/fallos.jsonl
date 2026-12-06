@@ -1,0 +1,2 @@
+{"corrida": "gru_l32_t0.003_u64_f1_s42", "intento": 1, "codigo": 3221226505, "inicio": "sin registro", "nota": "primer lanzamiento de todo, antes de los reintentos automaticos; la misma configuracion corrio 3 epocas sin error en una carpeta temporal"}
+{"corrida": "mamba_l32_t0.003_u128_f1.5_s42", "intento": 1, "codigo": 1, "inicio": "2026-12-06 08:07:18"}

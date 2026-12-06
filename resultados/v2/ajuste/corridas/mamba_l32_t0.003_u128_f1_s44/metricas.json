@@ -1,0 +1,58 @@
+{
+ "config": "mamba_l32_t0.003_u128_f1",
+ "modelo": "mamba",
+ "semilla": 44,
+ "parametros": 121845,
+ "lote": 32,
+ "tasa": 0.003,
+ "unidades": 128,
+ "factor_incipiente": 1.0,
+ "epocas_max": 120,
+ "paciencia": 20,
+ "pasos_por_epoca": 58,
+ "epocas_corridas": 63,
+ "parada": "temprana",
+ "mejor_epoca": 43,
+ "f1_escena": 0.5836937606441001,
+ "f1_suavizado": 0.5884607883029042,
+ "kappa_escena": 0.566910972566502,
+ "s_carga": 1.6148884296417236,
+ "s_entrenamiento": 501.9369180202484,
+ "s_por_epoca": 7.938474371319725,
+ "s_ent_por_epoca": 7.649140687215896,
+ "s_val_por_epoca": 0.28933368410382954,
+ "frecuencia_niveles": [
+  0.6871295676686968,
+  0.0851888545623005,
+  0.22768157776900266
+ ],
+ "pesos_nivel": [
+  0.48510986721801463,
+  3.912874930012814,
+  1.4640329560238776
+ ],
+ "plan_tasa": "coseno con t_max = 120 epocas",
+ "fijos": {
+  "dropout": 0.2,
+  "decaimiento": 0.001,
+  "recorte": 1.0,
+  "tope_peso": 5.0,
+  "permanencia": 2.0,
+  "variante": "completo"
+ },
+ "datos": "datos_ampliacion\\escena_v2",
+ "metas": "resultados\\v2\\particion\\metas.csv",
+ "norm_c": "resultados\\v2\\escena\\normalizacion_contexto.json",
+ "dispositivo": "cuda",
+ "memoria_gpu_max_mib": 3322.0,
+ "f1_final": 0.5624908398357459,
+ "f1_final_clase": [
+  0.5694873378628783,
+  0.31875,
+  0.7992351816443595
+ ],
+ "kappa_final": 0.523412127743307,
+ "cambios_final": 1.7446808510638299,
+ "s_salidas": 0.5239455699920654,
+ "s_total": 502.4688642024994
+}

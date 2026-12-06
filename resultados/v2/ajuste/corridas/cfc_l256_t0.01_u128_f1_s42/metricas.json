@@ -1,0 +1,58 @@
+{
+ "config": "cfc_l256_t0.01_u128_f1",
+ "modelo": "cfc",
+ "semilla": 42,
+ "parametros": 87541,
+ "lote": 256,
+ "tasa": 0.01,
+ "unidades": 128,
+ "factor_incipiente": 1.0,
+ "epocas_max": 120,
+ "paciencia": 20,
+ "pasos_por_epoca": 8,
+ "epocas_corridas": 23,
+ "parada": "temprana",
+ "mejor_epoca": 3,
+ "f1_escena": 0.4285456413901911,
+ "f1_suavizado": 0.46315677626565827,
+ "kappa_escena": 0.35407056736248643,
+ "s_carga": 1.5092687606811523,
+ "s_entrenamiento": 168.40105605125427,
+ "s_por_epoca": 7.253465020138284,
+ "s_ent_por_epoca": 5.435769423194554,
+ "s_val_por_epoca": 1.817695596943731,
+ "frecuencia_niveles": [
+  0.6871295676686968,
+  0.0851888545623005,
+  0.22768157776900266
+ ],
+ "pesos_nivel": [
+  0.48510986721801463,
+  3.912874930012814,
+  1.4640329560238776
+ ],
+ "plan_tasa": "coseno con t_max = 120 epocas",
+ "fijos": {
+  "dropout": 0.2,
+  "decaimiento": 0.001,
+  "recorte": 1.0,
+  "tope_peso": 5.0,
+  "permanencia": 2.0,
+  "variante": "completo"
+ },
+ "datos": "datos_ampliacion\\escena_v2",
+ "metas": "resultados\\v2\\particion\\metas.csv",
+ "norm_c": "resultados\\v2\\escena\\normalizacion_contexto.json",
+ "dispositivo": "cuda",
+ "memoria_gpu_max_mib": 686.0,
+ "f1_final": 0.40898515769944344,
+ "f1_final_clase": [
+  0.6514285714285715,
+  0.04452690166975881,
+  0.531
+ ],
+ "kappa_final": 0.32429699002963985,
+ "cambios_final": 2.021276595744681,
+ "s_salidas": 2.545029401779175,
+ "s_total": 170.95108485221863
+}
