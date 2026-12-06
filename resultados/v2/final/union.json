@@ -1,0 +1,136 @@
+{
+ "fecha": "2026-12-06",
+ "archivo": "datos_ampliacion/escena_v2/entrenamiento_validacion.npz",
+ "sha256": "8432ec9434e3eb189813d15aa2b56401643c72835f9f732552f2aa782ebe3078",
+ "entrenamiento": {
+  "videos": 776,
+  "secuencias": 947,
+  "fotogramas": 265276,
+  "ventanas": 1842
+ },
+ "validacion": {
+  "videos": 74,
+  "secuencias": 110,
+  "fotogramas": 30301,
+  "ventanas": 208
+ },
+ "union": {
+  "videos": 850,
+  "secuencias": 1057,
+  "fotogramas": 295577,
+  "ventanas": 2050
+ },
+ "normalizacion": "la del paso 4 (ajustada solo con el entrenamiento v2); la validacion ya estaba normalizada con ella",
+ "frecuencia_niveles": {
+  "entrenamiento": [
+   0.6871295676686968,
+   0.0851888545623005,
+   0.22768157776900266
+  ],
+  "entrenamiento_validacion": [
+   0.6806784036262961,
+   0.08430326349980871,
+   0.2350183328738952
+  ]
+ },
+ "pesos": {
+  "gru": {
+   "config": "gru_l32_t0.003_u64_f1",
+   "factor_incipiente": 1.0,
+   "pesos_entrenamiento": [
+    0.48510986721801463,
+    3.912874930012814,
+    1.4640329560238776
+   ],
+   "pesos_paso4_metricas": [
+    0.48510986721801463,
+    3.912874930012814,
+    1.4640329560238776
+   ],
+   "pesos_entrenamiento_validacion": [
+    0.48970752055230327,
+    3.9539789979078295,
+    1.418329069299421
+   ],
+   "lote": 32,
+   "pasos_por_epoca_entrenamiento": 58,
+   "pasos_por_epoca_entrenamiento_validacion": 65
+  },
+  "lstm": {
+   "config": "lstm_l32_t0.001_u64_f1.5",
+   "factor_incipiente": 1.5,
+   "pesos_entrenamiento": [
+    0.48510986721801463,
+    5.869312395019221,
+    1.4640329560238776
+   ],
+   "pesos_paso4_metricas": [
+    0.48510986721801463,
+    5.869312395019221,
+    1.4640329560238776
+   ],
+   "pesos_entrenamiento_validacion": [
+    0.48970752055230327,
+    5.930968496861745,
+    1.418329069299421
+   ],
+   "lote": 32,
+   "pasos_por_epoca_entrenamiento": 58,
+   "pasos_por_epoca_entrenamiento_validacion": 65
+  },
+  "cfc": {
+   "config": "cfc_l256_t0.001_u64_f1.5",
+   "factor_incipiente": 1.5,
+   "pesos_entrenamiento": [
+    0.48510986721801463,
+    5.869312395019221,
+    1.4640329560238776
+   ],
+   "pesos_paso4_metricas": [
+    0.48510986721801463,
+    5.869312395019221,
+    1.4640329560238776
+   ],
+   "pesos_entrenamiento_validacion": [
+    0.48970752055230327,
+    5.930968496861745,
+    1.418329069299421
+   ],
+   "lote": 256,
+   "pasos_por_epoca_entrenamiento": 8,
+   "pasos_por_epoca_entrenamiento_validacion": 9
+  },
+  "mamba": {
+   "config": "mamba_l32_t0.003_u128_f1",
+   "factor_incipiente": 1.0,
+   "pesos_entrenamiento": [
+    0.48510986721801463,
+    3.912874930012814,
+    1.4640329560238776
+   ],
+   "pesos_paso4_metricas": [
+    0.48510986721801463,
+    3.912874930012814,
+    1.4640329560238776
+   ],
+   "pesos_entrenamiento_validacion": [
+    0.48970752055230327,
+    3.9539789979078295,
+    1.418329069299421
+   ],
+   "lote": 32,
+   "pasos_por_epoca_entrenamiento": 58,
+   "pasos_por_epoca_entrenamiento_validacion": 65
+  }
+ },
+ "control": {
+  "fotogramas_iguales": true,
+  "secuencias_iguales": true,
+  "ventanas_iguales": true,
+  "secuencias_contiguas": true,
+  "pesos_iguales_paso4_gru": true,
+  "pesos_iguales_paso4_lstm": true,
+  "pesos_iguales_paso4_cfc": true,
+  "pesos_iguales_paso4_mamba": true
+ }
+}
