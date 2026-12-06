@@ -1,0 +1,383 @@
+{
+  "tabla": [
+    {
+      "conjunto": "entrenamiento",
+      "videos": 782,
+      "fuego": 484,
+      "sin_fuego": 298,
+      "actuales": 315,
+      "nuevos": 467,
+      "grupos": 598,
+      "horas": 7.387294444444447,
+      "calibra_umbral": 0,
+      "limpios": null
+    },
+    {
+      "conjunto": "validacion",
+      "videos": 75,
+      "fuego": 47,
+      "sin_fuego": 28,
+      "actuales": 75,
+      "nuevos": 0,
+      "grupos": 63,
+      "horas": 0.8416722222222224,
+      "calibra_umbral": 0,
+      "limpios": null
+    },
+    {
+      "conjunto": "calibracion",
+      "videos": 72,
+      "fuego": 45,
+      "sin_fuego": 27,
+      "actuales": 72,
+      "nuevos": 0,
+      "grupos": 71,
+      "horas": 1.343530555555555,
+      "calibra_umbral": 52,
+      "limpios": null
+    },
+    {
+      "conjunto": "prueba",
+      "videos": 102,
+      "fuego": 70,
+      "sin_fuego": 32,
+      "actuales": 102,
+      "nuevos": 0,
+      "grupos": 96,
+      "horas": 1.4190999999999996,
+      "calibra_umbral": 0,
+      "limpios": 86
+    },
+    {
+      "conjunto": "prueba_nueva",
+      "videos": 138,
+      "fuego": 98,
+      "sin_fuego": 40,
+      "actuales": 0,
+      "nuevos": 138,
+      "grupos": 125,
+      "horas": 0.7579222222222224,
+      "calibra_umbral": 0,
+      "limpios": null
+    }
+  ],
+  "por_tipo": {
+    "entrenamiento": {
+      "incontrolado": 119,
+      "controlado": 299,
+      "incipiente": 36,
+      "incipiente_a_incontrolado": 26,
+      "controlado_a_incontrolado": 3,
+      "sin_fuego": 298,
+      "controlado_a_incipiente": 1
+    },
+    "validacion": {
+      "controlado": 25,
+      "incontrolado": 12,
+      "incipiente_a_incontrolado": 5,
+      "incipiente": 4,
+      "controlado_a_incontrolado": 1,
+      "sin_fuego": 28
+    },
+    "calibracion": {
+      "controlado": 25,
+      "incipiente": 4,
+      "incontrolado": 11,
+      "incipiente_a_incontrolado": 4,
+      "controlado_a_incontrolado": 1,
+      "sin_fuego": 27
+    },
+    "prueba": {
+      "controlado": 30,
+      "controlado_a_incipiente": 5,
+      "incipiente": 5,
+      "incontrolado": 9,
+      "controlado_a_incontrolado": 6,
+      "incipiente_a_incontrolado": 15,
+      "sin_fuego": 32
+    },
+    "prueba_nueva": {
+      "controlado": 71,
+      "incipiente": 8,
+      "incontrolado": 17,
+      "incipiente_a_incontrolado": 1,
+      "sin_fuego": 40,
+      "controlado_a_incipiente": 1
+    },
+    "excluido": {
+      "incipiente": 3,
+      "incontrolado": 14,
+      "controlado": 11
+    },
+    "fuera": {
+      "descartado": 11,
+      "incontrolado": 1,
+      "incipiente_a_incontrolado": 3,
+      "controlado": 1,
+      "incipiente": 1
+    }
+  },
+  "salen_por_fuga_fase2": 28,
+  "salen_por_fuga_paso3": 0,
+  "videos_paso3": [],
+  "motivos_fuga": {
+    "mismo grupo de fuga que prueba": 8,
+    "mismo grupo de fuga que calibracion": 4,
+    "mismo grupo de fuga que validacion": 5,
+    "mismo grupo de fuga que calibracion y prueba": 2,
+    "mismo grupo de fuga que prueba y validacion": 4,
+    "mismo grupo de fuga que calibracion y fuera y prueba": 5
+  },
+  "grupos_escena": 928,
+  "pares_de_fuga": 145,
+  "cruces": {
+    "calibracion / prueba_no_limpia": 3,
+    "prueba_no_limpia / validacion": 1,
+    "calibracion / prueba_no_limpia / validacion": 1,
+    "calibracion / validacion": 2,
+    "prueba / prueba_nueva": 28
+  },
+  "cruces_grupos": {
+    "calibracion / prueba_no_limpia": [
+      44,
+      122,
+      447
+    ],
+    "prueba_no_limpia / validacion": [
+      121
+    ],
+    "calibracion / prueba_no_limpia / validacion": [
+      53
+    ],
+    "calibracion / validacion": [
+      157,
+      752
+    ],
+    "prueba / prueba_nueva": [
+      136,
+      155,
+      159,
+      188,
+      198,
+      199,
+      206,
+      216,
+      236,
+      240,
+      275,
+      276,
+      278,
+      321,
+      355,
+      356,
+      362,
+      363,
+      411,
+      430,
+      443,
+      457,
+      578,
+      598,
+      607,
+      890,
+      894,
+      897
+    ]
+  },
+  "detalle_cruces": [
+    {
+      "grupo": 44,
+      "conjuntos": "calibracion / prueba_no_limpia",
+      "videos": [
+        "12857999_3840_2160_24fps.mp4 (prueba_no_limpia)",
+        "12858009_3840_2160_24fps.mp4 (calibracion)",
+        "12858021_3840_2160_24fps.mp4 (prueba_no_limpia)",
+        "12858041_3840_2160_24fps.mp4 (prueba_no_limpia)"
+      ],
+      "enlaces": [
+        "12857999_3840_2160_24fps.mp4 - 12858009_3840_2160_24fps.mp4: mismo_evento",
+        "12857999_3840_2160_24fps.mp4 - 12858015_3840_2160_24fps.mp4: mismo_evento",
+        "12858009_3840_2160_24fps.mp4 - 12858015_3840_2160_24fps.mp4: mismo_evento",
+        "12858009_3840_2160_24fps.mp4 - 12858021_3840_2160_24fps.mp4: mismo_evento",
+        "12858009_3840_2160_24fps.mp4 - 12858041_3840_2160_24fps.mp4: mismo_evento",
+        "12858015_3840_2160_24fps.mp4 - 12858021_3840_2160_24fps.mp4: mismo_evento",
+        "12858015_3840_2160_24fps.mp4 - 12858041_3840_2160_24fps.mp4: mismo_evento"
+      ]
+    },
+    {
+      "grupo": 53,
+      "conjuntos": "calibracion / prueba_no_limpia / validacion",
+      "videos": [
+        "13228831_3840_2160_30fps.mp4 (calibracion)",
+        "13228967_3840_2160_30fps.mp4 (validacion)",
+        "13229149_3840_2160_30fps.mp4 (prueba_no_limpia)"
+      ],
+      "enlaces": [
+        "13228831_3840_2160_30fps.mp4 - 13228967_3840_2160_30fps.mp4: mismo_evento",
+        "13228831_3840_2160_30fps.mp4 - 13229149_3840_2160_30fps.mp4: mismo_evento",
+        "13228955_3840_2160_30fps.mp4 - 13228831_3840_2160_30fps.mp4: mismo_evento (uno de los dos ya no esta en ningun conjunto)",
+        "13228955_3840_2160_30fps.mp4 - 13228967_3840_2160_30fps.mp4: mismo_evento (uno de los dos ya no esta en ningun conjunto)",
+        "13228967_3840_2160_30fps.mp4 - 13229149_3840_2160_30fps.mp4: mismo_evento"
+      ]
+    },
+    {
+      "grupo": 121,
+      "conjuntos": "prueba_no_limpia / validacion",
+      "videos": [
+        "14294874_3840_2160_24fps.mp4 (validacion)",
+        "14294952_3840_2160_24fps.mp4 (prueba_no_limpia)"
+      ],
+      "enlaces": [
+        "14294874_3840_2160_24fps.mp4 - 14294880_3840_2160_24fps.mp4: mismo_evento",
+        "14294874_3840_2160_24fps.mp4 - 14294945_3840_2160_24fps.mp4: mismo_evento",
+        "14294874_3840_2160_24fps.mp4 - 14294952_3840_2160_24fps.mp4: mismo_evento",
+        "14294874_3840_2160_24fps.mp4 - 14294964_3840_2160_24fps.mp4: mismo_evento",
+        "14294874_3840_2160_24fps.mp4 - 14294970_3840_2160_24fps.mp4: mismo_evento",
+        "14294880_3840_2160_24fps.mp4 - 14294952_3840_2160_24fps.mp4: mismo_evento",
+        "14294886_3840_2160_24fps.mp4 - 14294874_3840_2160_24fps.mp4: mismo_evento (uno de los dos ya no esta en ningun conjunto)",
+        "14294886_3840_2160_24fps.mp4 - 14294952_3840_2160_24fps.mp4: mismo_evento (uno de los dos ya no esta en ningun conjunto)",
+        "14294945_3840_2160_24fps.mp4 - 14294952_3840_2160_24fps.mp4: misma_escena",
+        "14294952_3840_2160_24fps.mp4 - 14294964_3840_2160_24fps.mp4: mismo_evento",
+        "14294952_3840_2160_24fps.mp4 - 14294970_3840_2160_24fps.mp4: mismo_evento"
+      ]
+    },
+    {
+      "grupo": 122,
+      "conjuntos": "calibracion / prueba_no_limpia",
+      "videos": [
+        "14296616_3840_2160_24fps.mp4 (calibracion)",
+        "14296658_3840_2160_24fps.mp4 (prueba_no_limpia)",
+        "14296770_3840_2160_24fps.mp4 (calibracion)",
+        "14296810_3840_2160_24fps.mp4 (prueba_no_limpia)",
+        "14297190_3840_2160_24fps.mp4 (prueba_no_limpia)"
+      ],
+      "enlaces": [
+        "14296616_3840_2160_24fps.mp4 - 14296658_3840_2160_24fps.mp4: mismo_evento",
+        "14296616_3840_2160_24fps.mp4 - 14296665_3840_2160_24fps.mp4: mismo_evento",
+        "14296616_3840_2160_24fps.mp4 - 14296688_3840_2160_24fps.mp4: mismo_evento",
+        "14296616_3840_2160_24fps.mp4 - 14296742_3840_2160_24fps.mp4: mismo_evento",
+        "14296616_3840_2160_24fps.mp4 - 14296810_3840_2160_24fps.mp4: mismo_evento",
+        "14296616_3840_2160_24fps.mp4 - 14296820_3840_2160_24fps.mp4: mismo_evento",
+        "14296616_3840_2160_24fps.mp4 - 14297190_3840_2160_24fps.mp4: mismo_evento",
+        "14296616_3840_2160_24fps.mp4 - 14297196_3840_2160_24fps.mp4: mismo_evento",
+        "14296625_3840_2160_24fps.mp4 - 14296616_3840_2160_24fps.mp4: mismo_evento (uno de los dos ya no esta en ningun conjunto)",
+        "14296625_3840_2160_24fps.mp4 - 14296658_3840_2160_24fps.mp4: mismo_evento (uno de los dos ya no esta en ningun conjunto)",
+        "14296658_3840_2160_24fps.mp4 - 14296665_3840_2160_24fps.mp4: mismo_evento",
+        "14296658_3840_2160_24fps.mp4 - 14296688_3840_2160_24fps.mp4: misma_escena",
+        "14296658_3840_2160_24fps.mp4 - 14296742_3840_2160_24fps.mp4: mismo_evento",
+        "14296658_3840_2160_24fps.mp4 - 14296770_3840_2160_24fps.mp4: mismo_evento",
+        "14296658_3840_2160_24fps.mp4 - 14296820_3840_2160_24fps.mp4: mismo_evento",
+        "14296658_3840_2160_24fps.mp4 - 14297196_3840_2160_24fps.mp4: mismo_evento",
+        "14296665_3840_2160_24fps.mp4 - 14296770_3840_2160_24fps.mp4: misma_escena",
+        "14296665_3840_2160_24fps.mp4 - 14296810_3840_2160_24fps.mp4: mismo_evento",
+        "14296665_3840_2160_24fps.mp4 - 14297190_3840_2160_24fps.mp4: mismo_evento",
+        "14296687_3840_2160_24fps.mp4 - 14296658_3840_2160_24fps - Copy.mp4: mismo_evento (uno de los dos ya no esta en ningun conjunto)",
+        "14296687_3840_2160_24fps.mp4 - 14296658_3840_2160_24fps.mp4: mismo_evento (uno de los dos ya no esta en ningun conjunto)",
+        "14296688_3840_2160_24fps.mp4 - 14296770_3840_2160_24fps.mp4: mismo_evento",
+        "14296688_3840_2160_24fps.mp4 - 14296810_3840_2160_24fps.mp4: mismo_evento",
+        "14296688_3840_2160_24fps.mp4 - 14297190_3840_2160_24fps.mp4: mismo_evento",
+        "14296694_3840_2160_24fps.mp4 - 14296688_3840_2160_24fps.mp4: mismo_evento (uno de los dos ya no esta en ningun conjunto)",
+        "14296742_3840_2160_24fps.mp4 - 14296770_3840_2160_24fps.mp4: mismo_evento",
+        "14296742_3840_2160_24fps.mp4 - 14296810_3840_2160_24fps.mp4: mismo_evento",
+        "14296742_3840_2160_24fps.mp4 - 14297190_3840_2160_24fps.mp4: mismo_evento",
+        "14296770_3840_2160_24fps.mp4 - 14296810_3840_2160_24fps.mp4: mismo_evento",
+        "14296770_3840_2160_24fps.mp4 - 14296820_3840_2160_24fps.mp4: mismo_evento",
+        "14296770_3840_2160_24fps.mp4 - 14297190_3840_2160_24fps.mp4: mismo_evento",
+        "14296770_3840_2160_24fps.mp4 - 14297196_3840_2160_24fps.mp4: mismo_evento",
+        "14296784_3840_2160_24fps.mp4 - 14296770_3840_2160_24fps.mp4: mismo_evento (uno de los dos ya no esta en ningun conjunto)",
+        "14296784_3840_2160_24fps.mp4 - 14296810_3840_2160_24fps.mp4: mismo_evento (uno de los dos ya no esta en ningun conjunto)",
+        "14296810_3840_2160_24fps.mp4 - 14296820_3840_2160_24fps.mp4: mismo_evento",
+        "14296810_3840_2160_24fps.mp4 - 14297196_3840_2160_24fps.mp4: mismo_evento",
+        "14296814_3840_2160_24fps.mp4 - 14296810_3840_2160_24fps.mp4: mismo_evento (uno de los dos ya no esta en ningun conjunto)",
+        "14296814_3840_2160_24fps.mp4 - 14296820_3840_2160_24fps.mp4: mismo_evento (uno de los dos ya no esta en ningun conjunto)",
+        "14296820_3840_2160_24fps.mp4 - 14297190_3840_2160_24fps.mp4: mismo_evento",
+        "14297190_3840_2160_24fps.mp4 - 14297196_3840_2160_24fps.mp4: misma_escena"
+      ]
+    },
+    {
+      "grupo": 157,
+      "conjuntos": "calibracion / validacion",
+      "videos": [
+        "1686569285.mp4 (calibracion)",
+        "1686572328.mp4 (validacion)"
+      ],
+      "enlaces": [
+        "1686569285.mp4 - 1686572328.mp4: misma_escena"
+      ]
+    },
+    {
+      "grupo": 447,
+      "conjuntos": "calibracion / prueba_no_limpia",
+      "videos": [
+        "2354872182.mp4 (prueba_no_limpia)",
+        "2354874363.mp4 (calibracion)",
+        "2354874365.mp4 (prueba_no_limpia)"
+      ],
+      "enlaces": [
+        "2354872168.mp4 - 2354872182.mp4: misma_sesion",
+        "2354872168.mp4 - 2354874363.mp4: misma_sesion",
+        "2354872168.mp4 - 2354874365.mp4: mismo_evento",
+        "2354872182.mp4 - 2354874363.mp4: misma_sesion",
+        "2354874363.mp4 - 2354874365.mp4: misma_sesion"
+      ]
+    },
+    {
+      "grupo": 752,
+      "conjuntos": "calibracion / validacion",
+      "videos": [
+        "700_F_303452063_DBcVYNLVswXUhWRri46wUIq1tKnt1lG5_ST.mp4 (validacion)",
+        "700_F_303452720_g6OKyDpIzVME6cABMY6Fk8YQMps4uhAQ_ST.mp4 (calibracion)"
+      ],
+      "enlaces": [
+        "700_F_303452655_g63A0DJPDdTHFjhTQMjg5Sot16BCKoBr_ST.mp4 - 700_F_303452720_g6OKyDpIzVME6cABMY6Fk8YQMps4uhAQ_ST.mp4: mismo_evento (uno de los dos ya no esta en ningun conjunto)",
+        "700_F_303452664_xlalTrWJLHoRutauBA5ClVgssAmJPfsC_ST.mp4 - 700_F_303452720_g6OKyDpIzVME6cABMY6Fk8YQMps4uhAQ_ST.mp4: mismo_evento (uno de los dos ya no esta en ningun conjunto)",
+        "700_F_303452722_hrPWfKGcBFtNiTtG3SdV5xCfpTKTEeRl_ST.mp4 - 700_F_303452720_g6OKyDpIzVME6cABMY6Fk8YQMps4uhAQ_ST.mp4: mismo_evento (uno de los dos ya no esta en ningun conjunto)",
+        "700_F_303459098_3Y73k0mBcWUqjKVexx8chYy2ZV5QIXaB_ST.mp4 - 700_F_303452063_DBcVYNLVswXUhWRri46wUIq1tKnt1lG5_ST.mp4: misma_sesion (uno de los dos ya no esta en ningun conjunto)",
+        "700_F_303459098_3Y73k0mBcWUqjKVexx8chYy2ZV5QIXaB_ST.mp4 - 700_F_303452720_g6OKyDpIzVME6cABMY6Fk8YQMps4uhAQ_ST.mp4: misma_sesion (uno de los dos ya no esta en ningun conjunto)"
+      ]
+    }
+  ],
+  "entre_pruebas": {
+    "prueba sin_fuego": 28,
+    "prueba_nueva sin_fuego": 40
+  },
+  "cruces_familia": {},
+  "sin_descriptores": [],
+  "metas_prueba_igual": true,
+  "filas_metas": 1239,
+  "metas_por_fuente": {
+    "ia ia_v2_ampliacion": 395,
+    "ia ia_v2": 195,
+    "ia ia_v2_reetiquetado": 114,
+    "dataset detectiumfire": 425,
+    "ia ia_v1": 40,
+    "humano aleCa": 40,
+    "humano aleCa_cambios": 30
+  },
+  "cambios_tipo_reetiquetado": [
+    [
+      "2059427371.mp4",
+      "controlado",
+      "incipiente",
+      "entrenamiento"
+    ],
+    [
+      "240_F_1238741685_0xAv4eqbTOkvpWEu2GclQ02AWdPDGJWE_ST.mp4",
+      "incontrolado",
+      "incipiente",
+      "entrenamiento"
+    ],
+    [
+      "240_F_1423397833_DYXXpUYFOnbRYvgFCNZe9T9Ubevejqdd_ST.mp4",
+      "incipiente",
+      "controlado",
+      "entrenamiento"
+    ],
+    [
+      "240_F_1576088520_EZ9YsImp0nG5iWMdFfbktAcp43iccmO0_ST.mp4",
+      "incontrolado",
+      "controlado",
+      "entrenamiento"
+    ]
+  ]
+}

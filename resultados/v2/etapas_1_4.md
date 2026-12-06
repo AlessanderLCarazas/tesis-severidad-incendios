@@ -34,4 +34,11 @@ python descriptores_v3.py --lista datos_ampliacion/fase3/lista_etapas_1_4.csv --
 
 ## resultado de la corrida
 
-sin registro todavia.
+- la lanzo el usuario el 2026-12-05 (archivos de salida escritos entre las 15:33 y las 17:10). 610 videos en 1.62 h de proceso (suma de la columna `segundos` de `procesados.csv`), un poco menos que la estimacion de 1.7 a 2.2 h, porque el ritmo hasta 720p fue menor que en la corrida de los 603.
+- ritmo por resolucion (s de proceso por s de video): 0.281 hasta 720p (481 videos), 0.734 en 1080p (75), 1.466 de mas de 1080p (54); global 0.511.
+- revision de la salida:
+  - `procesados.csv`: 610 filas, 610 videos distintos, 0 faltantes y 0 que no esten en la lista.
+  - `fotogramas.csv`: 113 406 filas de los 610 videos; `resumen.csv`: 610 filas; `descriptores.csv`: 197 541 filas de 408 videos y 7 162 trayectorias; `cortes.csv`: 58 cortes en 16 videos editados.
+  - para cada video, las muestras y las filas de `procesados.csv` coinciden con las filas de `fotogramas.csv` y `descriptores.csv` (0 diferencias).
+  - videos sin ninguna fila de descriptores (sin trayectoria de fuego de al menos el minimo): 161 de los 170 sin fuego de entrenamiento, los 40 sin fuego de la prueba nueva y 1 con fuego de la prueba nueva. de la prueba nueva solo se cuentan filas; no se miro nada mas.
+  - videos editados (con cortes): 13 con fuego y 1 sin fuego de entrenamiento, 1 con fuego y 1 sin fuego de la prueba nueva.
