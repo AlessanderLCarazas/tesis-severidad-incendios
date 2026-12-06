@@ -105,17 +105,30 @@ def celda(v, tipo):
     return f"{v:.{DECIMALES}f}"
 
 
-def a_markdown(t):
+def en_texto(t):
     df = t["df"].reset_index()
     columnas = list(df.columns)
     encabezados = [t["md"][c][0] for c in columnas]
+    filas = [[celda(fila[c], t["md"][c][1]) for c in columnas] for _, fila in df.iterrows()]
+    return columnas, encabezados, filas
+
+
+def a_markdown(t):
+    columnas, encabezados, filas = en_texto(t)
     alineacion = [":---" if t["md"][c][1] == "texto" else "---:" for c in columnas]
     lineas = [f"# {t['titulo']}", "", "| " + " | ".join(encabezados) + " |", "| " + " | ".join(alineacion) + " |"]
-    for _, fila in df.iterrows():
-        lineas.append("| " + " | ".join(celda(fila[c], t["md"][c][1]) for c in columnas) + " |")
+    lineas += ["| " + " | ".join(f) + " |" for f in filas]
     lineas.append("")
     lineas += [f"* {n}" for n in t["notas"]]
     return "\n".join(lineas) + "\n"
+
+
+def escribir_csv(r, t):
+    _, encabezados, filas = en_texto(t)
+    with open(ruta(r), "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(encabezados)
+        w.writerows(filas)
 
 
 def notas_markdown(tablas, controles, fuentes):
@@ -356,7 +369,7 @@ def main():
     ap.add_argument("--particion", default=os.path.join("resultados", "v2", "particion", "particion.csv"))
     ap.add_argument("--particion_cap5", default=os.path.join("resultados", "particion", "particion.csv"))
     ap.add_argument("--metadatos", default="metadatos_videos.csv", help="metadatos de los videos de detectiumfire; da el total de videos con fuego")
-    ap.add_argument("--salida", default=os.path.join("resultados", "v2", "tablas"), help="carpeta de tabla_1.md a tabla_4.md y notas.md")
+    ap.add_argument("--salida", default=os.path.join("resultados", "v2", "tablas"), help="carpeta de tabla_1 a tabla_4 (.md y .csv) y notas.md")
     ap.add_argument("--tabla", type=int, default=0, choices=[0, 1, 2, 3, 4], help="0 = las cuatro; 1 a 4 = solo esa tabla en consola")
     ap.add_argument("--alfa", default="0.1", choices=["0.1", "0.05"], help="nivel de la alerta conformal")
     args = ap.parse_args()
@@ -377,13 +390,14 @@ def main():
     os.makedirs(ruta(args.salida), exist_ok=True)
     for i, t in enumerate(tablas, 1):
         escribir(os.path.join(args.salida, f"tabla_{i}.md"), a_markdown(t))
+        escribir_csv(os.path.join(args.salida, f"tabla_{i}.csv"), t)
     escribir(os.path.join(args.salida, "notas.md"), notas_markdown(tablas, controles, [f.replace(os.sep, "/") for f in fuentes]))
 
     for i in (range(1, 5) if args.tabla == 0 else [args.tabla]):
         imprimir_df(tablas[i - 1])
     if args.tabla == 0:
         print(controles)
-        print(f"markdown en {args.salida}: tabla_1.md a tabla_4.md y notas.md")
+        print(f"archivos en {args.salida}: tabla_1 a tabla_4 en .md y .csv, y notas.md")
 
 
 if __name__ == "__main__":
