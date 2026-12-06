@@ -1,0 +1,22 @@
+{"compromiso_libre_gb": 4.73, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "vectores de las pruebas"}
+{"compromiso_libre_gb": 4.27, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "inferencia gru_s42"}
+{"compromiso_libre_gb": 2.96, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia gru_s43"}
+{"compromiso_libre_gb": 4.95, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "inferencia gru_s43"}
+{"compromiso_libre_gb": 3.62, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia gru_s44"}
+{"compromiso_libre_gb": 3.62, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia gru_s45"}
+{"compromiso_libre_gb": 3.61, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia gru_s46"}
+{"compromiso_libre_gb": 3.62, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia lstm_s42"}
+{"compromiso_libre_gb": 3.61, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia lstm_s43"}
+{"compromiso_libre_gb": 3.61, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia lstm_s44"}
+{"compromiso_libre_gb": 3.61, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia lstm_s45"}
+{"compromiso_libre_gb": 3.61, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia lstm_s46"}
+{"compromiso_libre_gb": 3.6, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia cfc_s42"}
+{"compromiso_libre_gb": 3.72, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia cfc_s43"}
+{"compromiso_libre_gb": 3.74, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia cfc_s44"}
+{"compromiso_libre_gb": 3.83, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia cfc_s45"}
+{"compromiso_libre_gb": 3.83, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia cfc_s46"}
+{"compromiso_libre_gb": 3.83, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia mamba_s42"}
+{"compromiso_libre_gb": 3.59, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia mamba_s43"}
+{"compromiso_libre_gb": 3.59, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia mamba_s44"}
+{"compromiso_libre_gb": 3.59, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia mamba_s45"}
+{"compromiso_libre_gb": 3.59, "gpu_libre_mib": 3818.0, "gpu_total_mib": 4096.0, "prueba": "inferencia mamba_s46"}

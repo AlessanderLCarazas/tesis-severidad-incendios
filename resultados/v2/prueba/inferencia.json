@@ -1,0 +1,248 @@
+{
+ "declaracion": {
+  "commit": "76448b9964eed2126c23a809fb195b5389d9df7c",
+  "fecha_commit": "2026-12-06T12:22:22-05:00"
+ },
+ "corridas": {
+  "gru_s42": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 0.6986300945281982,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 0.10538005828857422,
+    "dispositivo": "cuda"
+   }
+  },
+  "gru_s43": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 0.717031717300415,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 0.1125648021697998,
+    "dispositivo": "cuda"
+   }
+  },
+  "gru_s44": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 0.145582914352417,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 0.09618306159973145,
+    "dispositivo": "cuda"
+   }
+  },
+  "gru_s45": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 0.14824843406677246,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 0.10219264030456543,
+    "dispositivo": "cuda"
+   }
+  },
+  "gru_s46": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 0.14146971702575684,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 0.09083938598632812,
+    "dispositivo": "cuda"
+   }
+  },
+  "lstm_s42": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 0.15816092491149902,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 0.0829160213470459,
+    "dispositivo": "cuda"
+   }
+  },
+  "lstm_s43": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 0.14296984672546387,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 0.09677338600158691,
+    "dispositivo": "cuda"
+   }
+  },
+  "lstm_s44": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 0.15725302696228027,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 0.09099292755126953,
+    "dispositivo": "cuda"
+   }
+  },
+  "lstm_s45": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 0.15488314628601074,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 0.0801856517791748,
+    "dispositivo": "cuda"
+   }
+  },
+  "lstm_s46": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 0.15653324127197266,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 0.09183478355407715,
+    "dispositivo": "cuda"
+   }
+  },
+  "cfc_s42": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 1.7086453437805176,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 1.7926392555236816,
+    "dispositivo": "cuda"
+   }
+  },
+  "cfc_s43": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 1.6479198932647705,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 1.6803858280181885,
+    "dispositivo": "cuda"
+   }
+  },
+  "cfc_s44": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 2.2281363010406494,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 1.7662501335144043,
+    "dispositivo": "cuda"
+   }
+  },
+  "cfc_s45": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 1.6135928630828857,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 1.6874632835388184,
+    "dispositivo": "cuda"
+   }
+  },
+  "cfc_s46": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 1.5772826671600342,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 1.8370354175567627,
+    "dispositivo": "cuda"
+   }
+  },
+  "mamba_s42": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 0.7477881908416748,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 0.30027079582214355,
+    "dispositivo": "cuda"
+   }
+  },
+  "mamba_s43": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 0.4691176414489746,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 0.2487025260925293,
+    "dispositivo": "cuda"
+   }
+  },
+  "mamba_s44": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 0.4612126350402832,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 0.24691295623779297,
+    "dispositivo": "cuda"
+   }
+  },
+  "mamba_s45": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 0.5198965072631836,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 0.35498547554016113,
+    "dispositivo": "cuda"
+   }
+  },
+  "mamba_s46": {
+   "prueba": {
+    "fotogramas": 51076,
+    "s": 0.4630255699157715,
+    "dispositivo": "cuda"
+   },
+   "prueba_nueva": {
+    "fotogramas": 27316,
+    "s": 0.34504032135009766,
+    "dispositivo": "cuda"
+   }
+  }
+ }
+}

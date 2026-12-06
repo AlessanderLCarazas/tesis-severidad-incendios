@@ -1,0 +1,61 @@
+{
+ "fecha": "2026-12-06 12:22:36",
+ "declaracion": {
+  "commit": "76448b9964eed2126c23a809fb195b5389d9df7c",
+  "fecha_commit": "2026-12-06T12:22:22-05:00"
+ },
+ "conjuntos": {
+  "prueba": {
+   "videos": 100,
+   "tramos_cortos": 7,
+   "secuencias": 140,
+   "fotogramas": 51076,
+   "tramo_util": 49545,
+   "niveles": [
+    17131,
+    14950,
+    17464
+   ],
+   "sin_trayectoria": 9105,
+   "con_tau": 19966,
+   "ventanas": 328
+  },
+  "prueba_nueva": {
+   "videos": 138,
+   "tramos_cortos": 1,
+   "secuencias": 139,
+   "fotogramas": 27316,
+   "tramo_util": 27229,
+   "niveles": [
+    18857,
+    1439,
+    6933
+   ],
+   "sin_trayectoria": 7011,
+   "con_tau": 61,
+   "ventanas": 194
+  }
+ },
+ "control_cap5": {
+  "mismas_claves": true,
+  "claves_distintas": [],
+  "igual": true
+ },
+ "prueba_v2_contra_cap5": {
+  "mismas_claves": true,
+  "claves_distintas": [
+   "c",
+   "x"
+  ],
+  "solo_x_y_c": true
+ },
+ "normalizacion": {
+  "x": "resultados\\v2\\escena\\normalizacion.json",
+  "c": "resultados\\v2\\escena\\normalizacion_contexto.json"
+ },
+ "sha256": {
+  "prueba": "aac9299bb97b70cac7cb3e0faf8a08b00f02a0b076d6ab74ecf5ee42cc085c0d",
+  "prueba_nueva": "64cb05058a3cd59b13ca54d4828f3355874f765de4e9af2d58221c233eac610d"
+ },
+ "segundos": 5.674815654754639
+}
