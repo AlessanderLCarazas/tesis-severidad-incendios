@@ -1,0 +1,263 @@
+{
+ "familia": "referencia ia, prueba anterior sin fuga, fase 3 contra cap. 5 (5 semillas de cada modelo)",
+ "fuente": "resultados/v2/prueba/metricas.json",
+ "sha256_fuente": "ae85bd75545d4a3f77ef6b9e5795c2f5ff8b765127127274e415955349f68eb8",
+ "metodo": "holm de evaluacion_cap5.py sobre los p de metricas.json, sin cambiarlos; metricas.json no se modifica",
+ "alfa": 0.05,
+ "comparaciones": 16,
+ "metricas": [
+  "f1",
+  "f1_binario",
+  "f1_propagacion",
+  "kappa"
+ ],
+ "significativas": 0,
+ "control": {
+  "descripcion": "la misma funcion sobre las comparaciones de metricas.json reproduce sus p_holm",
+  "comparaciones": 32,
+  "dif_max": 0.0,
+  "igual": true
+ },
+ "pruebas": [
+  {
+   "modelo": "gru",
+   "metrica": "f1",
+   "cap5": 0.5132440227828765,
+   "fase3": 0.4810812719494367,
+   "diferencia": -0.032162750833439835,
+   "ic_diferencia": [
+    -0.09118139007548959,
+    0.03530793081478708
+   ],
+   "p": 0.3283650505576645,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "ic_sin_el_cero": false
+  },
+  {
+   "modelo": "gru",
+   "metrica": "kappa",
+   "cap5": 0.35132950017296255,
+   "fase3": 0.3583682013536067,
+   "diferencia": 0.007038701180644147,
+   "ic_diferencia": [
+    -0.0774177779419395,
+    0.10306766779755448
+   ],
+   "p": 0.8809476270499097,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "ic_sin_el_cero": false
+  },
+  {
+   "modelo": "gru",
+   "metrica": "f1_binario",
+   "cap5": 0.6867952715743322,
+   "fase3": 0.6679069855976778,
+   "diferencia": -0.018888285976654373,
+   "ic_diferencia": [
+    -0.07730899094354989,
+    0.052475034445763125
+   ],
+   "p": 0.5618753412212043,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "ic_sin_el_cero": false
+  },
+  {
+   "modelo": "gru",
+   "metrica": "f1_propagacion",
+   "cap5": 0.7931469854441835,
+   "fase3": 0.7422640135463031,
+   "diferencia": -0.05088297189788038,
+   "ic_diferencia": [
+    -0.10575963259537731,
+    0.014125980250492734
+   ],
+   "p": 0.08929173179171523,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "ic_sin_el_cero": false
+  },
+  {
+   "modelo": "lstm",
+   "metrica": "f1",
+   "cap5": 0.43516525768047226,
+   "fase3": 0.4589220013498646,
+   "diferencia": 0.023756743669392344,
+   "ic_diferencia": [
+    -0.02091638825400392,
+    0.06933828052615044
+   ],
+   "p": 0.30262476855282827,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "ic_sin_el_cero": false
+  },
+  {
+   "modelo": "lstm",
+   "metrica": "kappa",
+   "cap5": 0.2912862958191499,
+   "fase3": 0.31445607729110214,
+   "diferencia": 0.023169781471952255,
+   "ic_diferencia": [
+    -0.03323358456116717,
+    0.08531729879055604
+   ],
+   "p": 0.4448455468124599,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "ic_sin_el_cero": false
+  },
+  {
+   "modelo": "lstm",
+   "metrica": "f1_binario",
+   "cap5": 0.5972093848630081,
+   "fase3": 0.6071104326605267,
+   "diferencia": 0.009901047797518547,
+   "ic_diferencia": [
+    -0.03199872743946812,
+    0.05527489600001228
+   ],
+   "p": 0.6580952517688756,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "ic_sin_el_cero": false
+  },
+  {
+   "modelo": "lstm",
+   "metrica": "f1_propagacion",
+   "cap5": 0.6481662125537351,
+   "fase3": 0.6842120974858193,
+   "diferencia": 0.03604588493208427,
+   "ic_diferencia": [
+    -0.006801891095006639,
+    0.08873397831332841
+   ],
+   "p": 0.15065628161655753,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "ic_sin_el_cero": false
+  },
+  {
+   "modelo": "cfc",
+   "metrica": "f1",
+   "cap5": 0.4311453162676259,
+   "fase3": 0.46316102912625806,
+   "diferencia": 0.03201571285863214,
+   "ic_diferencia": [
+    -0.0146053023080754,
+    0.0809705428074729
+   ],
+   "p": 0.18996096567565912,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "ic_sin_el_cero": false
+  },
+  {
+   "modelo": "cfc",
+   "metrica": "kappa",
+   "cap5": 0.28502929502830643,
+   "fase3": 0.3682560643755766,
+   "diferencia": 0.08322676934727019,
+   "ic_diferencia": [
+    0.013374922317990371,
+    0.16374698991247366
+   ],
+   "p": 0.03284024681555486,
+   "p_holm": 0.5254439490488778,
+   "significativa_holm": false,
+   "ic_sin_el_cero": true
+  },
+  {
+   "modelo": "cfc",
+   "metrica": "f1_binario",
+   "cap5": 0.6005363230001936,
+   "fase3": 0.6334580360856279,
+   "diferencia": 0.032921713085434345,
+   "ic_diferencia": [
+    -0.01518354927636376,
+    0.08388898543556422
+   ],
+   "p": 0.183271937334061,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "ic_sin_el_cero": false
+  },
+  {
+   "modelo": "cfc",
+   "metrica": "f1_propagacion",
+   "cap5": 0.6692869860883444,
+   "fase3": 0.6820589351043451,
+   "diferencia": 0.012771949016000761,
+   "ic_diferencia": [
+    -0.03058304371684611,
+    0.06065682625184044
+   ],
+   "p": 0.5806906015447912,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "ic_sin_el_cero": false
+  },
+  {
+   "modelo": "mamba",
+   "metrica": "f1",
+   "cap5": 0.5025377273913189,
+   "fase3": 0.5130475029907773,
+   "diferencia": 0.010509775599458426,
+   "ic_diferencia": [
+    -0.03927822554224345,
+    0.0691652178661329
+   ],
+   "p": 0.7102185347693066,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "ic_sin_el_cero": false
+  },
+  {
+   "modelo": "mamba",
+   "metrica": "kappa",
+   "cap5": 0.35747906234691934,
+   "fase3": 0.40579802892888744,
+   "diferencia": 0.048318966581968104,
+   "ic_diferencia": [
+    -0.007980738241849134,
+    0.11611488333178249
+   ],
+   "p": 0.13992141903855937,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "ic_sin_el_cero": false
+  },
+  {
+   "modelo": "mamba",
+   "metrica": "f1_binario",
+   "cap5": 0.6713117423488899,
+   "fase3": 0.6866654267492855,
+   "diferencia": 0.01535368440039564,
+   "ic_diferencia": [
+    -0.028527864337752614,
+    0.06693818287268984
+   ],
+   "p": 0.5241600723358337,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "ic_sin_el_cero": false
+  },
+  {
+   "modelo": "mamba",
+   "metrica": "f1_propagacion",
+   "cap5": 0.7979993250416741,
+   "fase3": 0.7630653354544494,
+   "diferencia": -0.03493398958722471,
+   "ic_diferencia": [
+    -0.07272354103167843,
+    0.0071695473401642415
+   ],
+   "p": 0.08294577182831486,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "ic_sin_el_cero": false
+  }
+ ]
+}

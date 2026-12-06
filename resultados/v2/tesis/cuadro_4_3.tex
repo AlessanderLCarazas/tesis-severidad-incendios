@@ -1,0 +1,10 @@
+\begin{tabular}{|p{2.3cm}|p{2.9cm}|p{4.9cm}|p{4.1cm}|}
+\hline
+\textbf{Etapa} & \textbf{Componente} & \textbf{Se entrena o ajusta con} & \textbf{Se evalúa con} \\ \hline
+3. Detección & YOLOv8s & FASDD CV (entrenamiento) y negativos de DetectiumFire & FASDD CV (validación y prueba) \\ \hline
+3. Seguimiento & ByteTrack & No se entrena & -- \\ \hline
+4. Representación & Descriptores y movimiento de la cámara & No se entrena; se calcula & -- \\ \hline
+5 y 6. Modelo temporal y salidas & Compuerta, CfC y cabezas & Videos de DetectiumFire con etiquetas de severidad: entrenamiento (782 videos, 484 con fuego) y validación (75 videos, 47 con fuego); el modelo final se entrena con los dos & Prueba anterior sin fuga (86 videos, 54 con fuego) y prueba nueva (138 videos, 98 con fuego) \\ \hline
+7. Calibración & Umbrales & Videos de DetectiumFire (calibración): 51 sin fuego o controlados & Prueba anterior sin fuga y prueba nueva \\ \hline
+Referencias & Gradient boosting, regresión logística, regla sin aprendizaje y clase mayoritaria & Entrenamiento y validación (umbral de alerta con la calibración) & Prueba anterior sin fuga y prueba nueva \\ \hline
+\end{tabular}

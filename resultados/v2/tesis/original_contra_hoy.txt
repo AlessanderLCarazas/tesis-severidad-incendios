@@ -1,0 +1,179 @@
+
+cuadro 4.3: datos de entrenamiento y de evaluacion de cada etapa, original contra hoy
+=====================================================================================
+
+| etapa              | que            | original (cap. 5)                        | hoy (fase 3)                            |
+|--------------------|----------------|------------------------------------------|-----------------------------------------|
+| 3. deteccion       | se entrena con | fasdd cv (entrenamiento) y negativos de  | igual (el detector no se reentreno)     |
+|                    |                | detectiumfire                            |                                         |
+|                    | se evalua con  | fasdd cv (validacion y prueba)           | igual                                   |
+|                    |                |                                          |                                         |
+| 3. seguimiento     | se entrena con | no se entrena                            | igual                                   |
+|                    |                |                                          |                                         |
+| 4. representacion  | se entrena con | no se entrena; se calcula                | igual                                   |
+|                    |                |                                          |                                         |
+| 5 y 6. modelo      | se entrena con | videos de detectiumfire con etiquetas de | entrenamiento (782 videos, 484 con      |
+| temporal y salidas |                | severidad: entrenamiento (343 videos,    | fuego) y validacion (75, 47 con fuego); |
+|                    |                | 215 con fuego) y validacion (75, 47 con  | el modelo final se entrena con los dos  |
+|                    |                | fuego)                                   |                                         |
+|                    | se evalua con  | prueba (102 videos, 70 con fuego) y      | prueba anterior sin fuga (86 videos, 54 |
+|                    |                | figlib                                   | con fuego) y prueba nueva (138 videos,  |
+|                    |                |                                          | 98 con fuego)                           |
+|                    |                |                                          |                                         |
+| 7. calibracion     | se ajusta con  | calibracion: 52 videos sin fuego o       | calibracion: 51 videos (sin             |
+|                    |                | controlados                              | 1686569285.mp4, misma escena que        |
+|                    |                |                                          | 1686572328.mp4 (validacion))            |
+|                    | se evalua con  | prueba y figlib                          | prueba anterior sin fuga y prueba nueva |
+|                    |                |                                          |                                         |
+| referencias (fila  | se entrena con | gradient boosting, regresion logistica y | las cuatro con entrenamiento +          |
+| nueva)             |                | clase mayoritaria: entrenamiento (343);  | validacion v2 (857 videos); alerta con  |
+|                    |                | regla: umbrales elegidos en validacion   | los 51 de calibracion                   |
+|                    |                | (75); alerta con los 52 de calibracion   |                                         |
+|                    | se evalua con  | prueba (102 videos)                      | prueba anterior sin fuga y prueba nueva |
+
+original = cuadro 4.3 del borrador pdf de la raiz (anterior al cap. 5); los numeros de videos del original salen de resultados/particion/particion.csv. el texto actual de la tesis esta en overleaf: confirmarlo alli.
+en resultados/v2 no hay evaluacion en figlib: figlib solo se evaluo con los modelos del cap. 5, por eso no aparece en hoy.
+la fila de referencias es nueva en el cuadro; el .tex nuevo la trae como ultima fila (se puede quitar).
+
+
+cuadro 5.4: nivel por segundo (referencia de la ia), original contra hoy
+========================================================================
+
+| modelo                | metrica      | original | sin fuga | nueva |
+|-----------------------|--------------|----------|----------|-------|
+| cfc                   | f1 macro     | 0.458    | 0.463    | 0.538 |
+|                       | kappa lineal | 0.331    | 0.368    | 0.556 |
+|                       | map tiou 0.5 | 0.229    | 0.234    | 0.499 |
+|                       |              |          |          |       |
+| gru                   | f1 macro     | 0.526    | 0.481    | 0.600 |
+|                       | kappa lineal | 0.384    | 0.358    | 0.670 |
+|                       | map tiou 0.5 | 0.308    | 0.248    | 0.426 |
+|                       |              |          |          |       |
+| lstm                  | f1 macro     | 0.462    | 0.459    | 0.525 |
+|                       | kappa lineal | 0.334    | 0.314    | 0.519 |
+|                       | map tiou 0.5 | 0.261    | 0.161    | 0.450 |
+|                       |              |          |          |       |
+| mamba                 | f1 macro     | 0.526    | 0.513    | 0.559 |
+|                       | kappa lineal | 0.399    | 0.406    | 0.571 |
+|                       | map tiou 0.5 | 0.267    | 0.258    | 0.344 |
+|                       |              |          |          |       |
+| gradient boosting     | f1 macro     | 0.442    | 0.467    | 0.548 |
+|                       | kappa lineal | 0.292    | 0.315    | 0.505 |
+|                       | map tiou 0.5 | 0.204    | 0.186    | 0.493 |
+|                       |              |          |          |       |
+| regresion logistica   | f1 macro     | 0.491    | 0.488    | 0.558 |
+|                       | kappa lineal | 0.311    | 0.300    | 0.494 |
+|                       | map tiou 0.5 | 0.204    | 0.133    | 0.464 |
+|                       |              |          |          |       |
+| regla sin aprendizaje | f1 macro     | 0.434    | 0.389    | 0.700 |
+|                       | kappa lineal | 0.291    | 0.177    | 0.740 |
+|                       | map tiou 0.5 | 0.165    | 0.232    | 0.379 |
+|                       |              |          |          |       |
+| clase mayoritaria     | f1 macro     | 0.180    | 0.177    | 0.152 |
+|                       | kappa lineal | 0.000    | 0.000    | 0.000 |
+|                       | map tiou 0.5 | 0.091    | 0.091    | 0.063 |
+
+una sola referencia: las etiquetas de la ia.
+original = cuadro 5.4 actual (cap. 5, e9_nivel.tex, filas de la ia): prueba anterior completa, 102 videos (70 con fuego, 32 sin fuego), incluidos los 16 con fuga.
+sin fuga = prueba anterior sin fuga: 86 videos (54 con fuego, 32 sin fuego). nueva = prueba nueva: 138 videos (98 con fuego, 40 sin fuego).
+cfc, gru, lstm y mamba: media de 5 semillas (hoy: resultados/v2/prueba/metricas.json). referencias: una corrida (hoy: entrenadas con entrenamiento + validacion v2, resultados/v2/tesis/referencias_v2.json).
+fase 3 contra cap. 5, pareado en la prueba sin fuga: 0 de 16 diferencias significativas con holm (familia de la ia: f1, f1_binario, f1_propagacion, kappa de los 4 modelos; alfa 0.05; resultados/v2/tesis/holm_ia.json).
+original y sin fuga no son los mismos videos; la comparacion pareada en los mismos videos esta en resultados/v2/tablas_antes_despues.py.
+ic 95 % y desviaciones: en los .tex de resultados/v2/tesis/.
+
+
+cuadro 5.5: alerta, tiempo al peligro y confiabilidad (referencia de la ia), original contra hoy
+================================================================================================
+
+| modelo                | metrica                       | original | sin fuga | nueva  |
+|-----------------------|-------------------------------|----------|----------|--------|
+| cfc                   | falsas alarmas sin fuego      | 0.0 %    | 0.0 %    | 1.5 %  |
+|                       | falsas alarmas en controlados | 21.3 %   | 12.6 %   | 9.0 %  |
+|                       | ewt (s)                       | +0.2     | -0.8     | -2.5   |
+|                       | error mediano de tau (s)      | 15.2     | 16.9     | 27.8   |
+|                       | ece                           | 0.164    | 0.096    | 0.111  |
+|                       |                               |          |          |        |
+| gru                   | falsas alarmas sin fuego      | 0.0 %    | 0.0 %    | 0.0 %  |
+|                       | falsas alarmas en controlados | 18.0 %   | 9.6 %    | 17.7 % |
+|                       | ewt (s)                       | -8.3     | -5.0     | -3.1   |
+|                       | error mediano de tau (s)      | 19.1     | 16.4     | 17.1   |
+|                       | ece                           | 0.275    | 0.182    | 0.122  |
+|                       |                               |          |          |        |
+| lstm                  | falsas alarmas sin fuego      | 0.0 %    | 0.0 %    | 0.0 %  |
+|                       | falsas alarmas en controlados | 22.7 %   | 16.3 %   | 7.6 %  |
+|                       | ewt (s)                       | +1.9     | -11.7    | -2.8   |
+|                       | error mediano de tau (s)      | 17.6     | 17.7     | 6.1    |
+|                       | ece                           | 0.225    | 0.106    | 0.181  |
+|                       |                               |          |          |        |
+| mamba                 | falsas alarmas sin fuego      | 0.0 %    | 0.0 %    | 0.0 %  |
+|                       | falsas alarmas en controlados | 6.7 %    | 12.6 %   | 10.4 % |
+|                       | ewt (s)                       | -3.0     | -1.1     | -4.4   |
+|                       | error mediano de tau (s)      | 21.0     | 18.3     | 3.7    |
+|                       | ece                           | 0.192    | 0.237    | 0.128  |
+|                       |                               |          |          |        |
+| gradient boosting     | falsas alarmas sin fuego      | 3.1 %    | 0.0 %    | 0.0 %  |
+|                       | falsas alarmas en controlados | 26.7 %   | 22.2 %   | 9.9 %  |
+|                       | ewt (s)                       | +3.8     | +0.3     | -2.4   |
+|                       | error mediano de tau (s)      | -        | -        | -      |
+|                       | ece                           | 0.263    | 0.214    | 0.124  |
+|                       |                               |          |          |        |
+| regresion logistica   | falsas alarmas sin fuego      | 0.0 %    | 0.0 %    | 0.0 %  |
+|                       | falsas alarmas en controlados | 10.0 %   | 3.7 %    | 4.2 %  |
+|                       | ewt (s)                       | -10.5    | -12.7    | -      |
+|                       | error mediano de tau (s)      | -        | -        | -      |
+|                       | ece                           | 0.149    | 0.132    | 0.064  |
+|                       |                               |          |          |        |
+| regla sin aprendizaje | falsas alarmas sin fuego      | 3.1 %    | 9.4 %    | 12.5 % |
+|                       | falsas alarmas en controlados | 10.0 %   | 3.7 %    | 2.8 %  |
+|                       | ewt (s)                       | -22.6    | -29.0    | -      |
+|                       | error mediano de tau (s)      | -        | -        | -      |
+|                       | ece                           | -        | -        | -      |
+
+una sola referencia: las etiquetas de la ia. alerta con alfa 0.1. falsas alarmas = porcentaje de videos con alguna alerta.
+videos controlados: original 30; sin fuga 27; nueva 71. videos que llegan a incontrolado: original 21; sin fuga 19; nueva 1.
+ewt = instante del cambio a incontrolado menos instante de la primera alerta (positivo = antes del cambio); mediana por corrida y media de las semillas. en la prueba nueva solo 1 video llega a incontrolado: su ewt y su error de tau salen de ese video.
+el ewt promedia solo las corridas que alertan en algun video que llega a incontrolado (sin esa alerta no hay ewt): cfc 3 de 5 (prueba nueva), gru 3 de 5 (prueba nueva), lstm 1 de 5 (prueba nueva), mamba 3 de 5 (prueba nueva), regresion logistica 0 de 1 (prueba nueva), regla sin aprendizaje 0 de 1 (prueba nueva). las demas corridas tienen ewt.
+error mediano de tau = mediana del error absoluto del tiempo al peligro. el cuadro 5.5 original mostraba el mae; el valor original de la mediana es el del cuadro b8 del cap. 5 (b8_tiempo_peligro_5s.tex). las referencias no estiman tau.
+la regla no da probabilidades (sin ece). la clase mayoritaria no alerta y no va en el cuadro.
+
+
+figura 5.1: map por tiou (referencia de la ia), original contra hoy
+===================================================================
+
+| modelo                | tiou     | original | sin fuga | nueva |
+|-----------------------|----------|----------|----------|-------|
+| cfc                   | tiou 0.3 | 0.301    | 0.320    | 0.526 |
+|                       | tiou 0.5 | 0.229    | 0.234    | 0.499 |
+|                       | tiou 0.7 | 0.174    | 0.154    | 0.453 |
+|                       |          |          |          |       |
+| gru                   | tiou 0.3 | 0.396    | 0.332    | 0.462 |
+|                       | tiou 0.5 | 0.308    | 0.248    | 0.426 |
+|                       | tiou 0.7 | 0.237    | 0.181    | 0.377 |
+|                       |          |          |          |       |
+| lstm                  | tiou 0.3 | 0.327    | 0.275    | 0.482 |
+|                       | tiou 0.5 | 0.261    | 0.161    | 0.450 |
+|                       | tiou 0.7 | 0.197    | 0.102    | 0.352 |
+|                       |          |          |          |       |
+| mamba                 | tiou 0.3 | 0.357    | 0.361    | 0.388 |
+|                       | tiou 0.5 | 0.267    | 0.258    | 0.344 |
+|                       | tiou 0.7 | 0.173    | 0.169    | 0.272 |
+|                       |          |          |          |       |
+| gradient boosting     | tiou 0.3 | 0.246    | 0.250    | 0.567 |
+|                       | tiou 0.5 | 0.204    | 0.186    | 0.493 |
+|                       | tiou 0.7 | 0.130    | 0.126    | 0.478 |
+|                       |          |          |          |       |
+| regresion logistica   | tiou 0.3 | 0.277    | 0.254    | 0.507 |
+|                       | tiou 0.5 | 0.204    | 0.133    | 0.464 |
+|                       | tiou 0.7 | 0.147    | 0.085    | 0.415 |
+|                       |          |          |          |       |
+| regla sin aprendizaje | tiou 0.3 | 0.195    | 0.256    | 0.394 |
+|                       | tiou 0.5 | 0.165    | 0.232    | 0.379 |
+|                       | tiou 0.7 | 0.082    | 0.161    | 0.338 |
+|                       |          |          |          |       |
+| clase mayoritaria     | tiou 0.3 | 0.116    | 0.124    | 0.063 |
+|                       | tiou 0.5 | 0.091    | 0.091    | 0.063 |
+|                       | tiou 0.7 | 0.043    | 0.023    | 0.063 |
+
+figura 5.1 = map de segmentos contra el umbral de tiou, con las etiquetas del sistema (ia), en un panel (figuras_tesis_cap5.py).
+original = la figura actual (cap. 5, prueba anterior completa); sin fuga y nueva = las dos figuras nuevas. cfc, gru, lstm y mamba: media de 5 semillas (en la figura, con barras de +- 1 desviacion); referencias: una corrida.
+
