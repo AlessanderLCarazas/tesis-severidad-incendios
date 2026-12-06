@@ -2,6 +2,7 @@ import os
 import csv
 import sys
 import json
+import hashlib
 import argparse
 
 import pandas as pd
@@ -13,6 +14,7 @@ CONJUNTOS_USADOS = ["entrenamiento", "validacion", "calibracion", "prueba", "pru
 TOL = 1e-9
 DECIMALES = 3
 MAX_NOTAS = 2
+METRICAS_TABLA_2 = [("f1", "f1"), ("kappa", "kappa"), ("f1_binario", "f1 binario"), ("f1_propagacion", "f1 propagacion")]
 
 
 def ruta(r):
@@ -232,47 +234,58 @@ def tabla_datos(p3, p5, limpia, m, fuego_dataset):
     return tabla("tabla 1. datos (antes = cap. 5, despues = fase 3)", df, md, notas, detalle), control
 
 
-def tabla_f1_kappa(m, limpia):
+def tabla_f1_kappa(m, limpia, holm):
     datos = {}
     md = {"modelo": ("modelo", "texto")}
     valores = {}
-    for ref, sufijo in [("ia", "ia"), ("humano", "humana")]:
-        for clave in ["f1", "kappa"]:
-            antes, despues = [], []
-            for mod in MODELOS:
-                c5 = limpia["modelos"][mod][ref]["limpia"]
-                f3 = m["fase3"]["anterior_limpia"][ref][mod]
-                revisar(c5["semillas"] == len(SEMILLAS) and m["cap5"][ref][mod]["corridas"] == len(SEMILLAS), f"el cap. 5 de {mod} no tiene {len(SEMILLAS)} semillas")
-                revisar(f3["corridas"] == len(SEMILLAS), f"la fase 3 de {mod} no tiene {len(SEMILLAS)} semillas")
-                igual(c5[clave][0], m["cap5"][ref][mod][clave][0], f"cap. 5 {mod} {ref} {clave} en los dos json")
-                antes.append(c5[clave][0])
-                despues.append(f3[clave][0])
-                valores[(mod, ref, clave)] = (antes[-1], despues[-1])
-            for x, v in [("antes", antes), ("despues", despues)]:
-                datos[f"{clave}_{sufijo}_{x}"] = v
-                md[f"{clave}_{sufijo}_{x}"] = (f"{clave} {sufijo} {x}", "decimal")
-    comp = [c for c in m["comparacion"] if c["metrica"] in ("f1", "kappa")]
-    revisar(len(comp) == len(valores), "faltan comparaciones pareadas de f1 o kappa en metricas.json")
+    for clave, nombre in METRICAS_TABLA_2:
+        antes, despues = [], []
+        for mod in MODELOS:
+            c5 = m["cap5"]["ia"][mod]
+            f3 = m["fase3"]["anterior_limpia"]["ia"][mod]
+            revisar(c5["corridas"] == len(SEMILLAS) and f3["corridas"] == len(SEMILLAS), f"{mod} no tiene {len(SEMILLAS)} semillas")
+            a = c5[clave][0]
+            if clave in ("f1", "kappa"):
+                l5 = limpia["modelos"][mod]["ia"]["limpia"]
+                revisar(l5["semillas"] == len(SEMILLAS), f"el cap. 5 de {mod} no tiene {len(SEMILLAS)} semillas en metricas_prueba_limpia.json")
+                igual(l5[clave][0], a, f"cap. 5 {mod} {clave} en los dos json")
+                a = l5[clave][0]
+            antes.append(a)
+            despues.append(f3[clave][0])
+            valores[(mod, clave)] = (antes[-1], despues[-1])
+        for x, v in [("antes", antes), ("despues", despues)]:
+            datos[f"{clave}_{x}"] = v
+            md[f"{clave}_{x}"] = (f"{nombre} {x}", "decimal")
+    comp = [c for c in m["comparacion"] if c["referencia"] == "ia" and c["metrica"] in dict(METRICAS_TABLA_2)]
+    revisar(len(comp) == len(valores), "faltan comparaciones pareadas de la ia en metricas.json")
     for c in comp:
-        clave = (c["modelo"], c["referencia"], c["metrica"])
+        clave = (c["modelo"], c["metrica"])
         revisar(clave in valores, f"comparacion desconocida en metricas.json: {clave}")
         igual(c["cap5"], valores[clave][0], f"comparacion {clave}, cap. 5")
         igual(c["fase3"], valores[clave][1], f"comparacion {clave}, fase 3")
-    significativas = sum(bool(c["significativa_holm"]) for c in comp)
+    pruebas = {(x["modelo"], x["metrica"]): x for x in holm["pruebas"]}
+    revisar(set(pruebas) == set(valores), "holm_ia.json no tiene las mismas comparaciones que la tabla 2")
+    for clave, x in pruebas.items():
+        igual(x["cap5"], valores[clave][0], f"holm_ia.json {clave}, cap. 5")
+        igual(x["fase3"], valores[clave][1], f"holm_ia.json {clave}, fase 3")
+    significativas = sum(bool(x["significativa_holm"]) for x in pruebas.values())
     n_ia = m["pruebas"]["anterior_limpia"]["refs"]["ia"]["videos_fuego"]
-    n_hum = m["pruebas"]["anterior_limpia"]["refs"]["humano"]["videos_fuego"]
-    revisar(n_ia == limpia["videos"]["limpia"]["ia"]["nivel"] and n_hum == limpia["videos"]["limpia"]["humano"]["nivel"], "los videos con fuego de la prueba anterior sin fuga no coinciden entre los dos json")
+    revisar(n_ia == limpia["videos"]["limpia"]["ia"]["nivel"], "los videos con fuego de la prueba anterior sin fuga no coinciden entre los dos json")
     notas = [
-        f"antes = cap. 5, despues = fase 3; media de {len(SEMILLAS)} semillas; f1 = f1 macro",
-        f"diferencias significativas (holm): {significativas} de {len(comp)}",
+        f"antes = cap. 5, despues = fase 3; media de {len(SEMILLAS)} semillas; diferencias significativas (holm, familia de la ia): {significativas} de {len(pruebas)}",
+        "f1 = f1 macro de 3 niveles; f1 binario = controlado contra propagacion; f1 propagacion = f1 de esa clase",
     ]
     detalle = [
-        "f1 = f1 macro; ia = etiquetas de la ia; humana = etiquetas humanas; antes = cap. 5, despues = fase 3",
-        f"por segundo, en {n_ia} videos con fuego con etiquetas de la ia y {n_hum} con etiquetas humanas",
+        "f1 = f1 macro de 3 niveles; antes = cap. 5, despues = fase 3",
+        "f1 binario = f1 macro de 2 clases, controlado contra propagacion (incipiente + incontrolado); f1 propagacion = f1 de la clase propagacion en esa matriz",
+        f"por segundo, en {n_ia} videos con fuego con etiquetas de la ia",
         f"media de {len(SEMILLAS)} semillas",
-        f"diferencias significativas con holm ({len(m['comparacion'])} comparaciones pareadas): {significativas} de {len(comp)} en esta tabla",
+        "antes de f1 y kappa: metricas_prueba_limpia.json (igual al cap. 5 de metricas.json); antes de f1 binario y f1 propagacion: cap. 5 de metricas.json "
+        "(salidas congeladas del cap. 5 en la prueba sin fuga)",
+        f"diferencias significativas con holm sobre la familia de la ia ({holm['comparaciones']} comparaciones, resultados/v2/tesis/holm_ia.json): "
+        f"{significativas} de {len(pruebas)} en esta tabla",
     ]
-    return tabla("tabla 2. prueba anterior sin fuga: f1 macro y kappa", por_modelo(datos), md, notas, detalle)
+    return tabla("tabla 2. prueba anterior sin fuga, etiquetas de la ia: f1 y kappa", por_modelo(datos), md, notas, detalle)
 
 
 def tabla_alerta(m, limpia, alfa):
@@ -328,16 +341,18 @@ def tabla_alerta(m, limpia, alfa):
 
 
 def tabla_nueva(m, alfa):
-    datos = {"f1": [], "kappa": [], "f1_binario": [], "falsas_sin_fuego": []}
-    md = {"modelo": ("modelo", "texto"), "f1": ("f1", "decimal"), "kappa": ("kappa", "decimal"), "f1_binario": ("f1 binario", "decimal"),
-          "falsas_sin_fuego": ("falsas alarmas sin fuego", "porcentaje")}
+    datos = {clave: [] for clave, _ in METRICAS_TABLA_2}
+    datos["falsas_sin_fuego"] = []
+    md = {"modelo": ("modelo", "texto")}
+    md.update({clave: (nombre, "decimal") for clave, nombre in METRICAS_TABLA_2})
+    md["falsas_sin_fuego"] = ("falsas alarmas sin fuego", "porcentaje")
     ns = set()
     extra = []
     for mod in MODELOS:
         f3 = m["fase3"]["nueva"]["ia"][mod]
         revisar(f3["corridas"] == len(SEMILLAS), f"la fase 3 de {mod} no tiene {len(SEMILLAS)} semillas")
         a = f3["alerta"][alfa]
-        for clave in ["f1", "kappa", "f1_binario"]:
+        for clave, _ in METRICAS_TABLA_2:
             datos[clave].append(f3[clave][0])
         datos["falsas_sin_fuego"].append(porcentaje(a["fpr_sin_fuego"][0]))
         ns.add(a["n_sin_fuego"])
@@ -349,11 +364,12 @@ def tabla_nueva(m, alfa):
     n_fuego = m["pruebas"]["nueva"]["refs"]["ia"]["videos_fuego"]
     revisar(n_sin == m["pruebas"]["nueva"]["sin_fuego"], "los videos sin fuego de la prueba nueva no coinciden en metricas.json")
     notas = [
-        f"solo fase 3 (el cap. 5 no se evaluo en esta prueba); media de {len(SEMILLAS)} semillas; alerta con alfa {alfa}",
-        f"f1 = f1 macro; f1 binario = controlado contra propagacion; {n_fuego} videos con fuego y {n_sin} sin fuego",
+        f"solo fase 3 (el cap. 5 no se evaluo en esta prueba); {n_fuego} videos con fuego y {n_sin} sin fuego; media de {len(SEMILLAS)} semillas; alfa {alfa}",
+        "f1 = f1 macro de 3 niveles; f1 binario = controlado contra propagacion; f1 propagacion = f1 de esa clase",
     ]
     detalle = [
-        "f1 = f1 macro; f1 binario = f1 controlado contra propagacion",
+        "f1 = f1 macro de 3 niveles; f1 binario = f1 macro de 2 clases, controlado contra propagacion (incipiente + incontrolado); f1 propagacion = f1 de la "
+        "clase propagacion en esa matriz",
         f"falsas alarmas sin fuego: porcentaje de los {n_sin} videos sin fuego con alguna alerta, con 1 decimal",
         f"{n_fuego + n_sin} videos: {n_fuego} con fuego (etiquetas de la ia) y {n_sin} sin fuego",
         f"alerta con alfa {alfa}",
@@ -369,12 +385,13 @@ def main():
     ap.add_argument("--particion", default=os.path.join("resultados", "v2", "particion", "particion.csv"))
     ap.add_argument("--particion_cap5", default=os.path.join("resultados", "particion", "particion.csv"))
     ap.add_argument("--metadatos", default="metadatos_videos.csv", help="metadatos de los videos de detectiumfire; da el total de videos con fuego")
+    ap.add_argument("--holm", default=os.path.join("resultados", "v2", "tesis", "holm_ia.json"), help="holm con la familia de comparaciones de la ia")
     ap.add_argument("--salida", default=os.path.join("resultados", "v2", "tablas"), help="carpeta de tabla_1 a tabla_4 (.md y .csv) y notas.md")
     ap.add_argument("--tabla", type=int, default=0, choices=[0, 1, 2, 3, 4], help="0 = las cuatro; 1 a 4 = solo esa tabla en consola")
     ap.add_argument("--alfa", default="0.1", choices=["0.1", "0.05"], help="nivel de la alerta conformal")
     args = ap.parse_args()
 
-    fuentes = [args.metricas, args.limpia, args.particion, args.particion_cap5, args.metadatos]
+    fuentes = [args.metricas, args.limpia, args.particion, args.particion_cap5, args.metadatos, args.holm]
     for r in fuentes:
         revisar(os.path.isfile(ruta(r)), f"no existe {r}")
     m = leer_json(args.metricas)
@@ -382,10 +399,14 @@ def main():
     p3 = leer_csv(args.particion)
     p5 = leer_csv(args.particion_cap5)
     fuego_dataset = {r["archivo"] for r in leer_csv(args.metadatos) if r["clase"] == "fire"}
+    holm = leer_json(args.holm)
+    with open(ruta(args.metricas), "rb") as f:
+        revisar(hashlib.sha256(f.read()).hexdigest() == holm["sha256_fuente"], "holm_ia.json no se calculo con este metricas.json")
 
     datos, control = tabla_datos(p3, p5, limpia, m, fuego_dataset)
-    tablas = [datos, tabla_f1_kappa(m, limpia), tabla_alerta(m, limpia, args.alfa), tabla_nueva(m, args.alfa)]
-    controles = "controles ok: " + control + "; cap. 5 igual en metricas.json y metricas_prueba_limpia.json"
+    tablas = [datos, tabla_f1_kappa(m, limpia, holm), tabla_alerta(m, limpia, args.alfa), tabla_nueva(m, args.alfa)]
+    controles = ("controles ok: " + control + "; cap. 5 igual en metricas.json y metricas_prueba_limpia.json; holm_ia.json calculado con este metricas.json "
+                 "y con los mismos valores de la tabla 2")
 
     os.makedirs(ruta(args.salida), exist_ok=True)
     for i, t in enumerate(tablas, 1):

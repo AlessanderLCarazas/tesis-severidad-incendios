@@ -1,6 +1,6 @@
 # notas de las tablas antes y despues
 
-generado por `python resultados/v2/tablas_antes_despues.py`. solo lee archivos de resultados que ya existen: `resultados/v2/prueba/metricas.json`, `resultados/fuga/metricas_prueba_limpia.json`, `resultados/v2/particion/particion.csv`, `resultados/particion/particion.csv`, `metadatos_videos.csv`.
+generado por `python resultados/v2/tablas_antes_despues.py`. solo lee archivos de resultados que ya existen: `resultados/v2/prueba/metricas.json`, `resultados/fuga/metricas_prueba_limpia.json`, `resultados/v2/particion/particion.csv`, `resultados/particion/particion.csv`, `metadatos_videos.csv`, `resultados/v2/tesis/holm_ia.json`.
 
 ## tabla 1. datos (antes = cap. 5, despues = fase 3)
 
@@ -15,12 +15,14 @@ generado por `python resultados/v2/tablas_antes_despues.py`. solo lee archivos d
 * prueba, cap. 5: prueba anterior completa (70 con fuego + 32 sin fuego)
 * prueba, fase 3: anterior sin fuga (54 con fuego + 32 sin fuego) + nueva (98 con fuego + 40 sin fuego)
 
-## tabla 2. prueba anterior sin fuga: f1 macro y kappa
+## tabla 2. prueba anterior sin fuga, etiquetas de la ia: f1 y kappa
 
-* f1 = f1 macro; ia = etiquetas de la ia; humana = etiquetas humanas; antes = cap. 5, despues = fase 3
-* por segundo, en 54 videos con fuego con etiquetas de la ia y 53 con etiquetas humanas
+* f1 = f1 macro de 3 niveles; antes = cap. 5, despues = fase 3
+* f1 binario = f1 macro de 2 clases, controlado contra propagacion (incipiente + incontrolado); f1 propagacion = f1 de la clase propagacion en esa matriz
+* por segundo, en 54 videos con fuego con etiquetas de la ia
 * media de 5 semillas
-* diferencias significativas con holm (32 comparaciones pareadas): 0 de 16 en esta tabla
+* antes de f1 y kappa: metricas_prueba_limpia.json (igual al cap. 5 de metricas.json); antes de f1 binario y f1 propagacion: cap. 5 de metricas.json (salidas congeladas del cap. 5 en la prueba sin fuga)
+* diferencias significativas con holm sobre la familia de la ia (16 comparaciones, resultados/v2/tesis/holm_ia.json): 0 de 16 en esta tabla
 
 ## tabla 3. prueba anterior sin fuga, etiquetas de la ia
 
@@ -34,7 +36,7 @@ generado por `python resultados/v2/tablas_antes_despues.py`. solo lee archivos d
 
 ## tabla 4. prueba nueva, etiquetas de la ia (fase 3)
 
-* f1 = f1 macro; f1 binario = f1 controlado contra propagacion
+* f1 = f1 macro de 3 niveles; f1 binario = f1 macro de 2 clases, controlado contra propagacion (incipiente + incontrolado); f1 propagacion = f1 de la clase propagacion en esa matriz
 * falsas alarmas sin fuego: porcentaje de los 40 videos sin fuego con alguna alerta, con 1 decimal
 * 138 videos: 98 con fuego (etiquetas de la ia) y 40 sin fuego
 * alerta con alfa 0.1
@@ -44,4 +46,4 @@ generado por `python resultados/v2/tablas_antes_despues.py`. solo lee archivos d
 
 ## controles
 
-* controles ok: fuga del cap. 5 = los 16 excluidos de metricas_prueba_limpia.json; videos de las dos pruebas iguales a metricas.json; cap. 5 igual en metricas.json y metricas_prueba_limpia.json
+* controles ok: fuga del cap. 5 = los 16 excluidos de metricas_prueba_limpia.json; videos de las dos pruebas iguales a metricas.json; cap. 5 igual en metricas.json y metricas_prueba_limpia.json; holm_ia.json calculado con este metricas.json y con los mismos valores de la tabla 2
