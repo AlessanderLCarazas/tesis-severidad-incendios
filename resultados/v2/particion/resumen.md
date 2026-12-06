@@ -14,6 +14,8 @@ generado por `python resultados/v2/particion_v2.py`. no se entreno nada; la prue
 
 prueba anterior limpia (sin los 16 de `resultados/fuga/prueba_excluidos.csv`): 86 videos.
 
+umbral conformal en el paso 5: 51 videos de calibracion (los 52 de la tabla menos 1; ver decisiones al final).
+
 ## tipo de video por conjunto (segun la ia)
 
 | tipo | entrenamiento | validacion | calibracion | prueba | prueba_nueva | excluido | fuera |
@@ -185,4 +187,10 @@ grupo 752 (calibracion / validacion):
 | 240_F_1238741685_0xAv4eqbTOkvpWEu2GclQ02AWdPDGJWE_ST.mp4 | incontrolado | incipiente | entrenamiento |
 | 240_F_1423397833_DYXXpUYFOnbRYvgFCNZe9T9Ubevejqdd_ST.mp4 | incipiente | controlado | entrenamiento |
 | 240_F_1576088520_EZ9YsImp0nG5iWMdFfbktAcp43iccmO0_ST.mp4 | incontrolado | controlado | entrenamiento |
+
+## decisiones del usuario (2026-12-05)
+
+- `1686569285.mp4` sigue en calibracion (`particion.csv` y `metas.csv` no cambian), pero **no se usa para recalibrar el umbral de alerta en el paso 5**: el paso 5 entrena con entrenamiento + validacion y este video comparte el grupo de escena 157 (misma_escena) con `1686572328.mp4 (validacion)`.
+- videos para el umbral conformal en el paso 5: 51 (de 52). en el paso 4 no cambia nada, porque ahi solo se usa validacion.
+- el grupo 752 se deja como esta: `700_F_303452063_DBcVYNLVswXUhWRri46wUIq1tKnt1lG5_ST.mp4 (validacion)` y `700_F_303452720_g6OKyDpIzVME6cABMY6Fk8YQMps4uhAQ_ST.mp4 (calibracion)`. veredicto directo entre los dos: solo_id (escenas distintas); solo se unen a traves de `700_F_303459098_3Y73k0mBcWUqjKVexx8chYy2ZV5QIXaB_ST.mp4 (misma_sesion con los 2)`, que ya no esta en ningun conjunto.
 

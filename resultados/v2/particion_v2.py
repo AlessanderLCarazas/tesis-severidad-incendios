@@ -63,6 +63,10 @@ def main():
                                                        os.path.join("datos_ampliacion", "fase2", "revision_visual.csv")])
     p.add_argument("--metadatos", default="metadatos_videos.csv")
     p.add_argument("--salida", default=os.path.join("resultados", "v2", "particion"))
+    p.add_argument("--fuera_recalibracion", nargs="*", default=["1686569285.mp4"])
+    p.add_argument("--se_queda", nargs="*", default=["700_F_303452063_DBcVYNLVswXUhWRri46wUIq1tKnt1lG5_ST.mp4",
+                                                     "700_F_303452720_g6OKyDpIzVME6cABMY6Fk8YQMps4uhAQ_ST.mp4"])
+    p.add_argument("--fecha_decision", default="2026-12-05")
     a = p.parse_args()
 
     meta = {r["archivo"]: r for r in leer_csv(a.metadatos)}
@@ -114,8 +118,10 @@ def main():
         u.unir(v, "grupo|" + f["grupo"])
         u.unir(v, "origen|" + f["clase"] + "|" + normalizar(meta[v]["origen"]))
     pares = []
+    veredictos = defaultdict(set)
     for ruta in a.revisiones:
         for r in leer_csv(ruta):
+            veredictos[frozenset((r["archivo_a"], r["archivo_b"]))].add(r["veredicto"])
             if r["veredicto"] in FUGA:
                 u.unir(r["archivo_a"], r["archivo_b"])
                 pares.append((r["archivo_a"], r["archivo_b"], r["veredicto"], os.path.basename(ruta)))
@@ -235,6 +241,34 @@ def main():
     motivos_fuga = Counter(filas[v]["motivo"][len("fuga: "):] for v in fuga_paso2)
     cambios_reet = [(v, corregida[v]["tipo"], filas[v]["tipo"], filas[v]["conjunto"]) for v in reet if corregida[v]["tipo"] != filas[v]["tipo"]]
 
+    recal = []
+    for v in a.fuera_recalibracion:
+        f = filas.get(v)
+        if not f or f["conjunto"] != "calibracion" or f["calibra_umbral"] != "si":
+            raise SystemExit(f"{v} no cuenta para el umbral en calibracion")
+        otros = [w for w in sorted(comp[u.raiz(v)]) if w != v and filas[w]["conjunto"] not in FUERA]
+        recal.append({"archivo": v, "grupo_escena": ids[v], "con": [f"{w} ({etiqueta(w)})" for w in otros],
+                      "veredictos": sorted({x for w in otros for x in veredictos[frozenset((v, w))]})})
+    umbral_actual = sum(f["conjunto"] == "calibracion" and f["calibra_umbral"] == "si" for f in filas.values())
+    queda = None
+    if a.se_queda:
+        gs = {ids[v] for v in a.se_queda}
+        if len(gs) != 1:
+            raise SystemExit("los videos de --se_queda no forman un solo grupo de escena")
+        miembros = set(a.se_queda)
+        vecinos = defaultdict(set)
+        for x, y, ver, _ in pares:
+            for p1, p2 in ((x, y), (y, x)):
+                if p2 in miembros and p1 not in filas:
+                    vecinos[p1].add((p2, ver))
+        puentes = sorted(f"{w} ({', '.join(sorted({ver for _, ver in s}))} con los {len(miembros)})" for w, s in vecinos.items()
+                         if {m for m, _ in s} == miembros)
+        directos = sorted({x for i, v in enumerate(a.se_queda) for w in a.se_queda[i + 1:] for x in veredictos[frozenset((v, w))]})
+        queda = {"grupo_escena": gs.pop(), "videos": [f"{v} ({etiqueta(v)})" for v in a.se_queda],
+                 "veredicto_directo": directos or ["sin veredicto directo"], "puentes": puentes}
+    decisiones = {"fecha": a.fecha_decision, "fuera_de_recalibracion_paso5": recal, "videos_umbral_particion": umbral_actual,
+                  "videos_umbral_paso5": umbral_actual - len(recal), "grupo_que_se_queda": queda}
+
     res = {"tabla": tabla, "por_tipo": {c: dict(x) for c, x in por_tipo.items()}, "salen_por_fuga_fase2": len(fuga_paso2),
            "salen_por_fuga_paso3": len(nuevos_fuga), "videos_paso3": sorted(nuevos_fuga), "motivos_fuga": dict(motivos_fuga),
            "grupos_escena": len(comp), "pares_de_fuga": len(pares), "cruces": dict(cruces),
@@ -242,13 +276,14 @@ def main():
            "entre_pruebas": dict(entre_pruebas), "cruces_familia": dict(cruces_fam),
            "sin_descriptores": sin_desc, "metas_prueba_igual": prueba_igual, "filas_metas": len(metas),
            "metas_por_fuente": dict(Counter(m["fuente"] + " " + m["version"] for m in metas)),
-           "cambios_tipo_reetiquetado": cambios_reet}
+           "cambios_tipo_reetiquetado": cambios_reet, "decisiones": decisiones}
     with open(os.path.join(a.salida, "resumen.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=2)
     informe(a.salida, res, tipos, filas, comp, ids, conjuntos_de)
     print(f"particion v2: {sum(t['videos'] for t in tabla)} videos en conjuntos | salen por fuga: {len(fuga_paso2)} (fase 2) + {len(nuevos_fuga)} (paso 3)")
     print(f"grupos de escena: {len(comp)} | cruces: {dict(cruces) or 'ninguno'} | familias cruzadas: {dict(cruces_fam) or 'ninguna'}")
     print(f"sin descriptores: {len(sin_desc)} | metas de la prueba anterior iguales: {'si' if prueba_igual else 'no'} | filas de metas: {len(metas)}")
+    print(f"umbral del paso 5: {decisiones['videos_umbral_paso5']} de {umbral_actual} (fuera: {', '.join(a.fuera_recalibracion) or 'ninguno'})")
     print(f"salida en {a.salida}")
 
 
@@ -262,7 +297,10 @@ def informe(salida, res, tipos, filas, comp, ids, conjuntos_de):
         L.append(f"| {t['conjunto']} | {t['videos']} | {t['fuego']} | {t['sin_fuego']} | {t['actuales']} | {t['nuevos']} | {t['grupos']} | "
                  f"{t['horas']:.2f} | {t['calibra_umbral'] if t['conjunto'] == 'calibracion' else '-'} |")
     pr = next(t for t in res["tabla"] if t["conjunto"] == "prueba")
+    dec = res["decisiones"]
     L += ["", f"prueba anterior limpia (sin los {pr['videos'] - pr['limpios']} de `resultados/fuga/prueba_excluidos.csv`): {pr['limpios']} videos.", "",
+          f"umbral conformal en el paso 5: {dec['videos_umbral_paso5']} videos de calibracion (los {dec['videos_umbral_particion']} de la tabla menos "
+          f"{len(dec['fuera_de_recalibracion_paso5'])}; ver decisiones al final).", "",
           "## tipo de video por conjunto (segun la ia)", "",
           "| tipo | " + " | ".join(CONJUNTOS) + " | excluido | fuera |", "|---|" + "---|" * (len(CONJUNTOS) + 2)]
     for t in tipos:
@@ -296,6 +334,19 @@ def informe(salida, res, tipos, filas, comp, ids, conjuntos_de):
         L += ["## cambios de tipo por el reetiquetado v2", "", "| video | tipo v1 | tipo v2 | conjunto |", "|---|---|---|---|"]
         L += [f"| {v} | {a} | {b} | {c} |" for v, a, b, c in res["cambios_tipo_reetiquetado"]]
         L.append("")
+    L += [f"## decisiones del usuario ({dec['fecha']})", ""]
+    for r in dec["fuera_de_recalibracion_paso5"]:
+        L.append(f"- `{r['archivo']}` sigue en calibracion (`particion.csv` y `metas.csv` no cambian), pero **no se usa para recalibrar el umbral "
+                 f"de alerta en el paso 5**: el paso 5 entrena con entrenamiento + validacion y este video comparte el grupo de escena "
+                 f"{r['grupo_escena']} ({', '.join(r['veredictos'])}) con " + ", ".join(f"`{x}`" for x in r["con"]) + ".")
+    L.append(f"- videos para el umbral conformal en el paso 5: {dec['videos_umbral_paso5']} (de {dec['videos_umbral_particion']}). "
+             "en el paso 4 no cambia nada, porque ahi solo se usa validacion.")
+    q = dec["grupo_que_se_queda"]
+    if q:
+        L.append(f"- el grupo {q['grupo_escena']} se deja como esta: " + " y ".join(f"`{x}`" for x in q["videos"]) +
+                 f". veredicto directo entre los dos: {', '.join(q['veredicto_directo'])} (escenas distintas)" +
+                 (f"; solo se unen a traves de {', '.join(f'`{x}`' for x in q['puentes'])}, que ya no esta en ningun conjunto." if q["puentes"] else "."))
+    L.append("")
     with open(os.path.join(salida, "resumen.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
 

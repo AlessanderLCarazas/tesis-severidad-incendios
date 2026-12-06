@@ -379,5 +379,35 @@
       "controlado",
       "entrenamiento"
     ]
-  ]
+  ],
+  "decisiones": {
+    "fecha": "2026-12-05",
+    "fuera_de_recalibracion_paso5": [
+      {
+        "archivo": "1686569285.mp4",
+        "grupo_escena": 157,
+        "con": [
+          "1686572328.mp4 (validacion)"
+        ],
+        "veredictos": [
+          "misma_escena"
+        ]
+      }
+    ],
+    "videos_umbral_particion": 52,
+    "videos_umbral_paso5": 51,
+    "grupo_que_se_queda": {
+      "grupo_escena": 752,
+      "videos": [
+        "700_F_303452063_DBcVYNLVswXUhWRri46wUIq1tKnt1lG5_ST.mp4 (validacion)",
+        "700_F_303452720_g6OKyDpIzVME6cABMY6Fk8YQMps4uhAQ_ST.mp4 (calibracion)"
+      ],
+      "veredicto_directo": [
+        "solo_id"
+      ],
+      "puentes": [
+        "700_F_303459098_3Y73k0mBcWUqjKVexx8chYy2ZV5QIXaB_ST.mp4 (misma_sesion con los 2)"
+      ]
+    }
+  }
 }
