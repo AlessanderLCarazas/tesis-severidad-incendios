@@ -1,0 +1,57 @@
+{
+ "filas": [
+  {
+   "conjunto": "entrenamiento",
+   "videos": 776,
+   "secuencias": 947,
+   "fotogramas": 265276,
+   "tramo_util": 259615,
+   "niveles": [
+    93501,
+    27778,
+    138336
+   ],
+   "sin_trayectoria": 57017,
+   "tau": 45211,
+   "ventanas": 1842
+  },
+  {
+   "conjunto": "validacion",
+   "videos": 74,
+   "secuencias": 110,
+   "fotogramas": 30301,
+   "tramo_util": 29732,
+   "niveles": [
+    12492,
+    3041,
+    14199
+   ],
+   "sin_trayectoria": 6496,
+   "tau": 5634,
+   "ventanas": 208
+  },
+  {
+   "conjunto": "calibracion",
+   "videos": 71,
+   "secuencias": 82,
+   "fotogramas": 48375,
+   "tramo_util": 47663,
+   "niveles": [
+    11833,
+    10565,
+    25265
+   ],
+   "sin_trayectoria": 7092,
+   "tau": 20991,
+   "ventanas": 311
+  }
+ ],
+ "cortas": 27,
+ "segundos": 14.595902442932129,
+ "normalizacion_filas": 265276,
+ "normalizacion_videos": 776,
+ "normalizacion_por_origen": {
+  "actual": 309,
+  "ampliacion": 467
+ }
+}
