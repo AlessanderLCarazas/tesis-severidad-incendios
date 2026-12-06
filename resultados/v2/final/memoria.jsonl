@@ -1,2 +1,25 @@
 {"compromiso_libre_gb": 0.87, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "control paso 5"}
 {"compromiso_libre_gb": 0.78, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "control paso 5"}
+{"compromiso_libre_gb": 3.41, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "control paso 5"}
+{"compromiso_libre_gb": 3.31, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "control paso 5"}
+{"compromiso_libre_gb": 5.07, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "control paso 5"}
+{"compromiso_libre_gb": 5.58, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "gru_s42"}
+{"compromiso_libre_gb": 5.56, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "gru_s43"}
+{"compromiso_libre_gb": 5.58, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "gru_s44"}
+{"compromiso_libre_gb": 5.58, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "gru_s45"}
+{"compromiso_libre_gb": 5.59, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "gru_s46"}
+{"compromiso_libre_gb": 5.6, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "lstm_s42"}
+{"compromiso_libre_gb": 5.6, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "lstm_s43"}
+{"compromiso_libre_gb": 5.64, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "lstm_s44"}
+{"compromiso_libre_gb": 5.69, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "lstm_s45"}
+{"compromiso_libre_gb": 5.68, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "lstm_s46"}
+{"compromiso_libre_gb": 5.66, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "cfc_s42"}
+{"compromiso_libre_gb": 5.4, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "cfc_s43"}
+{"compromiso_libre_gb": 5.47, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "cfc_s44"}
+{"compromiso_libre_gb": 5.53, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "cfc_s45"}
+{"compromiso_libre_gb": 5.5, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "cfc_s46"}
+{"compromiso_libre_gb": 5.42, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "mamba_s42"}
+{"compromiso_libre_gb": 5.32, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "mamba_s43"}
+{"compromiso_libre_gb": 5.38, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "mamba_s44"}
+{"compromiso_libre_gb": 5.38, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "mamba_s45"}
+{"compromiso_libre_gb": 5.39, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "mamba_s46"}

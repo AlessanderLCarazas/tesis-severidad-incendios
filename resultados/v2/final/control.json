@@ -337,5 +337,16 @@
     }
    }
   ]
+ },
+ "entrenamiento": {
+  "corrida": "gru_l32_t0.003_u64_f1_s42 con solo el entrenamiento, 15 epocas, plan de 120 epocas",
+  "epocas_comparadas": 15,
+  "dif_max_perdidas": 0.0,
+  "f1_escena_epoca": [
+   0.563107603578762,
+   0.563108
+  ],
+  "igual": true,
+  "s_ent_por_epoca": 0.6241842428843181
  }
 }
