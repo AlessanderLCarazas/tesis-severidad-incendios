@@ -453,7 +453,7 @@ def modo_todo(a):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("modo", choices=["lista", "descriptores", "vectores", "inferir", "evaluar", "todo"])
+    p.add_argument("modo", nargs="?", default="todo", choices=["lista", "descriptores", "vectores", "inferir", "evaluar", "todo"])
     p.add_argument("--ensayo", action="store_true")
     p.add_argument("--modelos", nargs="+", choices=MODELOS, default=MODELOS)
     p.add_argument("--edad_min", type=float, default=1.0)

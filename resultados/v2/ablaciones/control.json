@@ -1,0 +1,22 @@
+{
+ "fecha": "2026-12-06 19:04:33",
+ "modelos": {
+  "gru": {
+   "corrida": "gru_s42",
+   "mismas_claves": true,
+   "dif_max_pesos": 0.0,
+   "dif_max_salidas_calibracion": 0.0,
+   "dif_max_umbral": 0.0,
+   "igual": true
+  },
+  "cfc": {
+   "corrida": "cfc_s42",
+   "mismas_claves": true,
+   "dif_max_pesos": 0.0,
+   "dif_max_salidas_calibracion": 0.0,
+   "dif_max_umbral": 0.0,
+   "igual": true
+  }
+ },
+ "igual": true
+}

@@ -1,0 +1,169 @@
+{
+ "que_es": "primera imagen de cada secuencia (k = 0), sin historia; el mismo sistema en vivo con el dt real (paso de la secuencia) y con dt = 0.1 s",
+ "secuencias": 60,
+ "paso_s_mediana": 60.0,
+ "imagenes_con_trayectoria_de_fuego": 0,
+ "dif_max_x_normalizado": 0.0,
+ "por_corrida": {
+  "gru_s42": {
+   "umbral": 0.6680341362953186,
+   "riesgo_dt_real_mediana": 0.4709901511669159,
+   "riesgo_dt_01_mediana": 0.12034117430448532,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "gru_s43": {
+   "umbral": 0.46715161204338074,
+   "riesgo_dt_real_mediana": 0.530387282371521,
+   "riesgo_dt_01_mediana": 0.14708858728408813,
+   "alerta_dt_real": 60,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "gru_s44": {
+   "umbral": 0.6166663765907288,
+   "riesgo_dt_real_mediana": 0.3960595726966858,
+   "riesgo_dt_01_mediana": 0.14590182900428772,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "gru_s45": {
+   "umbral": 0.7873449921607971,
+   "riesgo_dt_real_mediana": 0.4154159128665924,
+   "riesgo_dt_01_mediana": 0.10550261288881302,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "gru_s46": {
+   "umbral": 0.4725690484046936,
+   "riesgo_dt_real_mediana": 0.39306920766830444,
+   "riesgo_dt_01_mediana": 0.17051661014556885,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "lstm_s42": {
+   "umbral": 0.6417015790939331,
+   "riesgo_dt_real_mediana": 0.36582791805267334,
+   "riesgo_dt_01_mediana": 0.33065012097358704,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "lstm_s43": {
+   "umbral": 0.7026762366294861,
+   "riesgo_dt_real_mediana": 0.3737957775592804,
+   "riesgo_dt_01_mediana": 0.2599849998950958,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "lstm_s44": {
+   "umbral": 0.8755596876144409,
+   "riesgo_dt_real_mediana": 0.322466105222702,
+   "riesgo_dt_01_mediana": 0.30723294615745544,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "lstm_s45": {
+   "umbral": 0.7828947901725769,
+   "riesgo_dt_real_mediana": 0.39529573917388916,
+   "riesgo_dt_01_mediana": 0.23707643151283264,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "lstm_s46": {
+   "umbral": 0.5798802375793457,
+   "riesgo_dt_real_mediana": 0.5020202994346619,
+   "riesgo_dt_01_mediana": 0.320808082818985,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "cfc_s42": {
+   "umbral": 0.8264923691749573,
+   "riesgo_dt_real_mediana": 0.118988037109375,
+   "riesgo_dt_01_mediana": 0.15361890196800232,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "cfc_s43": {
+   "umbral": 0.7289220094680786,
+   "riesgo_dt_real_mediana": 0.10266008228063583,
+   "riesgo_dt_01_mediana": 0.10895129293203354,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "cfc_s44": {
+   "umbral": 0.7200016975402832,
+   "riesgo_dt_real_mediana": 0.18514896929264069,
+   "riesgo_dt_01_mediana": 0.21464987099170685,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "cfc_s45": {
+   "umbral": 0.5131234526634216,
+   "riesgo_dt_real_mediana": 0.1270003616809845,
+   "riesgo_dt_01_mediana": 0.14196127653121948,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "cfc_s46": {
+   "umbral": 0.8109111189842224,
+   "riesgo_dt_real_mediana": 0.1236223354935646,
+   "riesgo_dt_01_mediana": 0.13384345173835754,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "mamba_s42": {
+   "umbral": 0.8581851720809937,
+   "riesgo_dt_real_mediana": 0.0020479965023696423,
+   "riesgo_dt_01_mediana": 0.007804588880389929,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "mamba_s43": {
+   "umbral": 0.9893382787704468,
+   "riesgo_dt_real_mediana": 0.5432486534118652,
+   "riesgo_dt_01_mediana": 0.004654535558074713,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "mamba_s44": {
+   "umbral": 0.8859491944313049,
+   "riesgo_dt_real_mediana": 1.597111918272276e-07,
+   "riesgo_dt_01_mediana": 0.02573501504957676,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "mamba_s45": {
+   "umbral": 0.9686405062675476,
+   "riesgo_dt_real_mediana": 2.04248553927755e-05,
+   "riesgo_dt_01_mediana": 0.010769453831017017,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  },
+  "mamba_s46": {
+   "umbral": 0.9943581223487854,
+   "riesgo_dt_real_mediana": 0.0026919215451925993,
+   "riesgo_dt_01_mediana": 0.007864084094762802,
+   "alerta_dt_real": 0,
+   "alerta_dt_01": 0,
+   "secuencias": 60
+  }
+ }
+}

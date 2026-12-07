@@ -284,6 +284,54 @@ def informe(r, ruta):
         f.write("\n".join(L) + "\n")
 
 
+def modo_diagnostico(a):
+    from comun import revisar_memoria
+    import cv2
+    from figlib_piloto import Muestra, leer_secuencia
+    revisar_memoria("diagnostico del dt en figlib", a.min_libre_gb, os.path.join(SALIDA, "memoria.jsonl"))
+    sistema, lista = preparar_sistema()
+    secuencias = [r["secuencia"] for r in leer_csv(a.lista) if r["estado"] == "aceptada"]
+    filas = []
+    for seq in secuencias:
+        carpeta = os.path.join(a.datos, seq)
+        nombres, _, _, paso = leer_secuencia(carpeta)
+        nombre = next(n for n in nombres if os.path.getsize(os.path.join(carpeta, n)) > 0)
+        img = cv2.imread(os.path.join(carpeta, nombre))
+        salidas = {}
+        for clave, dt in (("dt_real", paso), ("dt_01", 0.1)):
+            sistema.iniciar()
+            salidas[clave] = sistema.paso(Muestra(0, 0, 0.0, dt, img))
+        dif_x = max(float(np.abs(salidas["dt_real"]["resultados"][c["nombre"]]["x"] - salidas["dt_01"]["resultados"][c["nombre"]]["x"]).max()) for c in lista)
+        for c in lista:
+            r1, r2 = salidas["dt_real"]["resultados"][c["nombre"]], salidas["dt_01"]["resultados"][c["nombre"]]
+            filas.append({"secuencia": seq, "imagen": nombre, "paso_s": paso, "corrida": c["nombre"], "modelo": c["modelo"], "umbral": c["umbral"],
+                          "riesgo_dt_real": r1["riesgo"], "alerta_dt_real": int(r1["alerta"]), "riesgo_dt_01": r2["riesgo"], "alerta_dt_01": int(r2["alerta"]),
+                          "tray_fuego": len(salidas["dt_real"]["fuego"]), "dif_max_x_normalizado": dif_x})
+    por_corrida = {}
+    for c in lista:
+        fs = [f for f in filas if f["corrida"] == c["nombre"]]
+        por_corrida[c["nombre"]] = {"umbral": c["umbral"], "riesgo_dt_real_mediana": float(np.median([f["riesgo_dt_real"] for f in fs])),
+                                    "riesgo_dt_01_mediana": float(np.median([f["riesgo_dt_01"] for f in fs])),
+                                    "alerta_dt_real": int(sum(f["alerta_dt_real"] for f in fs)), "alerta_dt_01": int(sum(f["alerta_dt_01"] for f in fs)),
+                                    "secuencias": len(fs)}
+    pasos = [f["paso_s"] for f in filas if f["corrida"] == lista[0]["nombre"]]
+    res = {"que_es": "primera imagen de cada secuencia (k = 0), sin historia; el mismo sistema en vivo con el dt real (paso de la secuencia) y con dt = 0.1 s",
+           "secuencias": len(secuencias), "paso_s_mediana": float(np.median(pasos)), "imagenes_con_trayectoria_de_fuego": int(sum(f["tray_fuego"] > 0 for f in filas
+                                                                                                                         if f["corrida"] == lista[0]["nombre"])),
+           "dif_max_x_normalizado": float(max(f["dif_max_x_normalizado"] for f in filas)), "por_corrida": por_corrida}
+    escribir_json(os.path.join(SALIDA, "diagnostico_dt.json"), res)
+    with open(os.path.join(SALIDA, "diagnostico_dt.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(filas[0].keys()))
+        w.writeheader()
+        w.writerows(filas)
+    for n, x in por_corrida.items():
+        if x["alerta_dt_real"] or x["alerta_dt_01"]:
+            print(f"{n}: umbral {x['umbral']:.3f} | riesgo mediano dt real {x['riesgo_dt_real_mediana']:.3f}, dt 0.1 {x['riesgo_dt_01_mediana']:.3f} | "
+                  f"alerta en k = 0: dt real {x['alerta_dt_real']} de {x['secuencias']}, dt 0.1 {x['alerta_dt_01']} de {x['secuencias']}", flush=True)
+    print(f"paso mediano {res['paso_s_mediana']:.0f} s | dif max del vector normalizado entre los dos dt {res['dif_max_x_normalizado']:.1e} | "
+          f"salida en {os.path.join(SALIDA, 'diagnostico_dt.json')}", flush=True)
+
+
 def modo_todo(a):
     import subprocess
     if not (leer_json(os.path.join(SALIDA, "control_vivo.json")) or {}).get("igual"):
@@ -297,14 +345,14 @@ def modo_todo(a):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("modo", choices=["control", "evaluar", "resumen", "todo"])
+    p.add_argument("modo", nargs="?", default="todo", choices=["control", "evaluar", "resumen", "diagnostico", "todo"])
     p.add_argument("--video", default="")
     p.add_argument("--lista", default=LISTA)
     p.add_argument("--datos", default=DATOS)
     p.add_argument("--salida", default=SALIDA)
     p.add_argument("--min_libre_gb", type=float, default=3.5)
     a = p.parse_args()
-    {"control": modo_control, "evaluar": modo_evaluar, "resumen": modo_resumen, "todo": modo_todo}[a.modo](a)
+    {"control": modo_control, "evaluar": modo_evaluar, "resumen": modo_resumen, "diagnostico": modo_diagnostico, "todo": modo_todo}[a.modo](a)
 
 
 if __name__ == "__main__":

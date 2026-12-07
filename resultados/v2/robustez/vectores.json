@@ -1,0 +1,237 @@
+{
+ "fecha": "2026-12-06 18:51:56",
+ "ensayo": false,
+ "conjuntos": {
+  "prueba": {
+   "completa": {
+    "videos": 100,
+    "secuencias": 140,
+    "fotogramas": 51076,
+    "tramo_util": 49545,
+    "niveles": [
+     17131,
+     14950,
+     17464
+    ],
+    "sin_trayectoria": 9105,
+    "con_tau": 19966,
+    "ventanas": 328,
+    "carpeta": "runs_fuego/descriptores_v3",
+    "videos_conjunto": 102,
+    "fotogramas_procesados": 51105,
+    "tramos_cortos": 7,
+    "cortes": 45,
+    "videos_con_corte": 13,
+    "dt_mediana": 0.10000000149011612,
+    "dt_p95": 0.11999999731779099
+   },
+   "quitar_25": {
+    "videos": 100,
+    "secuencias": 142,
+    "fotogramas": 38247,
+    "tramo_util": 37105,
+    "niveles": [
+     12816,
+     11213,
+     13076
+    ],
+    "sin_trayectoria": 6995,
+    "con_tau": 14646,
+    "ventanas": 248,
+    "carpeta": "runs_fuego/robustez/quitar_25",
+    "videos_conjunto": 102,
+    "fotogramas_procesados": 38281,
+    "tramos_cortos": 8,
+    "cortes": 48,
+    "videos_con_corte": 16,
+    "dt_mediana": 0.10000000149011612,
+    "dt_p95": 0.30000001192092896
+   },
+   "quitar_50": {
+    "videos": 99,
+    "secuencias": 133,
+    "fotogramas": 25488,
+    "tramo_util": 24749,
+    "niveles": [
+     8578,
+     7463,
+     8708
+    ],
+    "sin_trayectoria": 4803,
+    "con_tau": 9983,
+    "ventanas": 187,
+    "carpeta": "runs_fuego/robustez/quitar_50",
+    "videos_conjunto": 102,
+    "fotogramas_procesados": 25547,
+    "tramos_cortos": 14,
+    "cortes": 45,
+    "videos_con_corte": 15,
+    "dt_mediana": 0.1667500138282776,
+    "dt_p95": 0.5
+   },
+   "quitar_75": {
+    "videos": 98,
+    "secuencias": 128,
+    "fotogramas": 12750,
+    "tramo_util": 12380,
+    "niveles": [
+     4355,
+     3761,
+     4264
+    ],
+    "sin_trayectoria": 2687,
+    "con_tau": 4954,
+    "ventanas": 138,
+    "carpeta": "runs_fuego/robustez/quitar_75",
+    "videos_conjunto": 102,
+    "fotogramas_procesados": 12845,
+    "tramos_cortos": 22,
+    "cortes": 48,
+    "videos_con_corte": 18,
+    "dt_mediana": 0.30000001192092896,
+    "dt_p95": 1.100000023841858
+   }
+  },
+  "prueba_nueva": {
+   "completa": {
+    "videos": 138,
+    "secuencias": 139,
+    "fotogramas": 27316,
+    "tramo_util": 27229,
+    "niveles": [
+     18857,
+     1439,
+     6933
+    ],
+    "sin_trayectoria": 7011,
+    "con_tau": 61,
+    "ventanas": 194,
+    "carpeta": "datos_ampliacion/descriptores_v3",
+    "videos_conjunto": 138,
+    "fotogramas_procesados": 27317,
+    "tramos_cortos": 1,
+    "cortes": 2,
+    "videos_con_corte": 2,
+    "dt_mediana": 0.10000000149011612,
+    "dt_p95": 0.1251000016927719
+   },
+   "quitar_25": {
+    "videos": 138,
+    "secuencias": 139,
+    "fotogramas": 20481,
+    "tramo_util": 20415,
+    "niveles": [
+     14134,
+     1075,
+     5206
+    ],
+    "sin_trayectoria": 5383,
+    "con_tau": 45,
+    "ventanas": 173,
+    "carpeta": "datos_ampliacion/v2/robustez/quitar_25",
+    "videos_conjunto": 138,
+    "fotogramas_procesados": 20482,
+    "tramos_cortos": 1,
+    "cortes": 2,
+    "videos_con_corte": 2,
+    "dt_mediana": 0.10010000318288803,
+    "dt_p95": 0.2919999957084656
+   },
+   "quitar_50": {
+    "videos": 138,
+    "secuencias": 139,
+    "fotogramas": 13681,
+    "tramo_util": 13639,
+    "niveles": [
+     9399,
+     714,
+     3526
+    ],
+    "sin_trayectoria": 3747,
+    "con_tau": 28,
+    "ventanas": 159,
+    "carpeta": "datos_ampliacion/v2/robustez/quitar_50",
+    "videos_conjunto": 138,
+    "fotogramas_procesados": 13684,
+    "tramos_cortos": 2,
+    "cortes": 3,
+    "videos_con_corte": 3,
+    "dt_mediana": 0.1251000016927719,
+    "dt_p95": 0.5
+   },
+   "quitar_75": {
+    "videos": 138,
+    "secuencias": 139,
+    "fotogramas": 7036,
+    "tramo_util": 7015,
+    "niveles": [
+     4855,
+     358,
+     1802
+    ],
+    "sin_trayectoria": 2051,
+    "con_tau": 13,
+    "ventanas": 148,
+    "carpeta": "datos_ampliacion/v2/robustez/quitar_75",
+    "videos_conjunto": 138,
+    "fotogramas_procesados": 7038,
+    "tramos_cortos": 2,
+    "cortes": 3,
+    "videos_con_corte": 3,
+    "dt_mediana": 0.2919999957084656,
+    "dt_p95": 1.0469249784946442
+   }
+  }
+ },
+ "control": {
+  "prueba": {
+   "claves": [
+    "c",
+    "columnas_c",
+    "columnas_x",
+    "con_larga",
+    "dt",
+    "mascara",
+    "nivel",
+    "riesgo",
+    "seq_archivo",
+    "seq_inicio",
+    "seq_tramo",
+    "sin_tray",
+    "t",
+    "tau",
+    "tau_mascara",
+    "ventanas",
+    "x"
+   ],
+   "faltan": [],
+   "distintas": [],
+   "igual": true
+  },
+  "prueba_nueva": {
+   "claves": [
+    "c",
+    "columnas_c",
+    "columnas_x",
+    "con_larga",
+    "dt",
+    "mascara",
+    "nivel",
+    "riesgo",
+    "seq_archivo",
+    "seq_inicio",
+    "seq_ref_humano",
+    "seq_tramo",
+    "sin_tray",
+    "t",
+    "tau",
+    "tau_mascara",
+    "ventanas",
+    "x"
+   ],
+   "faltan": [],
+   "distintas": [],
+   "igual": true
+  }
+ }
+}

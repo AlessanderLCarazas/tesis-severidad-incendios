@@ -1,0 +1,9 @@
+{"compromiso_libre_gb": 2.3, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "descriptores de la prueba nueva con quitar_25"}
+{"compromiso_libre_gb": 2.32, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "descriptores de la prueba nueva con quitar_25"}
+{"compromiso_libre_gb": 3.87, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "descriptores de la prueba nueva con quitar_25"}
+{"compromiso_libre_gb": 3.94, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "descriptores de la prueba nueva con quitar_50"}
+{"compromiso_libre_gb": 3.94, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "descriptores de la prueba nueva con quitar_75"}
+{"compromiso_libre_gb": 3.42, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "vectores de la robustez"}
+{"compromiso_libre_gb": 20.57, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "vectores de la robustez"}
+{"compromiso_libre_gb": 18.88, "gpu_libre_mib": 3960.0, "gpu_total_mib": 4096.0, "prueba": "inferencia de la robustez"}
+{"compromiso_libre_gb": 15.68, "gpu_libre_mib": 3960.0, "gpu_total_mib": 4096.0, "prueba": "evaluacion de la robustez"}

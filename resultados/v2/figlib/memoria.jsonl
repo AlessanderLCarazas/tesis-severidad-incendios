@@ -1,1 +1,6 @@
 {"compromiso_libre_gb": 3.8, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "control del sistema en vivo"}
+{"compromiso_libre_gb": 3.08, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "figlib con los modelos de la fase 3"}
+{"compromiso_libre_gb": 3.35, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "figlib con los modelos de la fase 3"}
+{"compromiso_libre_gb": 3.31, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "figlib con los modelos de la fase 3"}
+{"compromiso_libre_gb": 3.15, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "figlib con los modelos de la fase 3"}
+{"compromiso_libre_gb": 11.71, "gpu_libre_mib": 3959.0, "gpu_total_mib": 4096.0, "prueba": "diagnostico del dt en figlib"}

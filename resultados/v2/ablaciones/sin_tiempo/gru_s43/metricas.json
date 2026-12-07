@@ -1,0 +1,58 @@
+{
+ "variante": "sin_tiempo",
+ "modelo": "gru",
+ "config": "gru_l32_t0.003_u64_f1",
+ "semilla": 43,
+ "parametros": 19033,
+ "lote": 32,
+ "tasa": 0.003,
+ "unidades": 64,
+ "factor_incipiente": 1.0,
+ "epocas": 15,
+ "epocas_plan": 120,
+ "pasos_por_epoca": 65,
+ "pasos_totales": 975,
+ "tasa_final": 0.002885819298766931,
+ "n_x": 30,
+ "n_c": 6,
+ "videos_entrenamiento": 850,
+ "ventanas": 2050,
+ "frecuencia_niveles": [
+  0.6806784036262961,
+  0.08430326349980871,
+  0.2350183328738952
+ ],
+ "pesos_nivel": [
+  0.48970752055230327,
+  3.9539789979078295,
+  1.418329069299421
+ ],
+ "perdida_final": {
+  "perdida_ent": 0.36387696632972133,
+  "nivel_ent": 0.7003097217816573,
+  "riesgo_ent": 0.25822474154142233,
+  "tau_ent": 0.4079734510850421
+ },
+ "fijos": {
+  "dropout": 0.2,
+  "decaimiento": 0.001,
+  "recorte": 1.0,
+  "tope_peso": 5.0,
+  "permanencia": 2.0,
+  "variante": "completo"
+ },
+ "datos": "datos_ampliacion\\escena_v2\\entrenamiento_validacion.npz",
+ "norm_c": "resultados\\v2\\escena\\normalizacion_contexto.json",
+ "dispositivo": "cuda",
+ "s_carga": 1.4280707836151123,
+ "s_entrenamiento": 18.690884351730347,
+ "s_ent_por_epoca": 1.1505863507588705,
+ "memoria_gpu_max_mib": 1622.0,
+ "umbral_alerta": {
+  "0.1": 0.4780673086643219,
+  "0.05": 0.9922730326652527
+ },
+ "videos_calibracion": 51,
+ "s_calibracion": 0.3617837429046631,
+ "s_total": 19.057670831680298
+}

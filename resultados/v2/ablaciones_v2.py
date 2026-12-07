@@ -537,14 +537,14 @@ def informe(r, ruta):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("modo", choices=["todo", "control", "verificar", "uno", "evaluar"])
+    p.add_argument("modo", nargs="?", default="todo", choices=["todo", "control", "verificar", "uno", "evaluar"])
     p.add_argument("--modelo", choices=MODELOS, default="gru")
     p.add_argument("--variante", default="completo")
     p.add_argument("--semilla", type=int, default=42)
     p.add_argument("--epocas", type=int, default=0)
     p.add_argument("--epocas_plan", type=int, default=120)
-    p.add_argument("--pesos", default=os.path.join(PESOS, "corridas"))
-    p.add_argument("--salida", default=os.path.join(SALIDA, "corridas"))
+    p.add_argument("--pesos", default=PESOS)
+    p.add_argument("--salida", default=SALIDA)
     p.add_argument("--ensayo", action="store_true")
     p.add_argument("--min_libre_gb", type=float, default=3.5)
     p.add_argument("--reintentos", type=int, default=2)
