@@ -115,8 +115,16 @@ def pct_pm(xs):
     return f"{num(100.0 * xs.mean(), 1)}\\,\\% $\\pm$ {num(100.0 * xs.std(), 1)}"
 
 
+def texto_tabular(encabezados, filas):
+    import tempfile
+    from tablas_latex import tabular
+    with tempfile.TemporaryDirectory() as tmp:
+        with open(tabular(os.path.join(tmp, "t.tex"), encabezados, filas), encoding="utf-8") as f:
+            return f.read()
+
+
 def cuadro_5_8():
-    from tablas_latex import tabular, num, miles
+    from tablas_latex import num, miles
     r = leer_json(FIGLIB)
     if not r["control_detector_contra_cap5"]["igual"] or not r["control_vivo"]["igual"]:
         raise SystemExit("figlib no paso sus controles")
@@ -133,7 +141,7 @@ def cuadro_5_8():
                   num(x["minutos_mediana"][0], 1) if x["minutos_mediana"][0] is not None else "--"])
     encabezados = ["Modelo", "Corridas con alguna alerta", "Falsas alarmas antes de la aparici\u00f3n del humo",
                    "Secuencias con alerta despu\u00e9s de la aparici\u00f3n", "Minutos hasta la primera alerta (mediana)"]
-    ruta = tabular(os.path.join(SALIDA, "cuadro_5_8.tex"), encabezados, filas)
+    alertas = texto_tabular(encabezados, filas)
     det = []
     for col, nombre, tam in (("humo_conf_640", "Humo", "640"), ("fuego_conf_640", "Fuego", "640"), ("humo_conf_1280", "Humo (diagn\u00f3stico)", "1280")):
         for u in ("0.25", "0.1"):
@@ -146,9 +154,14 @@ def cuadro_5_8():
                 rec = f"{num(d['recall'])} {ic_tex(d['recall_ic'])}"
                 pre = f"{num(d['precision'])} {ic_tex(d['precision_ic'])}"
             det.append([nombre, tam, num(float(u), 2), rec, pre])
-    ruta_det = tabular(os.path.join(SALIDA, "cuadro_5_8_detector.tex"), ["Detector", "Imagen", "Confianza", "Recall [IC 95\\,\\%]", "Precisi\u00f3n [IC 95\\,\\%]"], det)
-    print(f"cuadro 5.8: {ruta} y {ruta_det}", flush=True)
-    return [ruta, ruta_det]
+    detector = texto_tabular(["Detector", "Imagen", "Confianza", "Recall [IC 95\\,\\%]", "Precisi\u00f3n [IC 95\\,\\%]"], det)
+    texto = ("{\\small (a) Alertas del sistema en las secuencias de FIgLib}\\par\\smallskip\n" + alertas + "\\par\\medskip\n"
+             + "{\\small (b) Detector por imagen}\\par\\smallskip\n" + detector)
+    ruta = os.path.join(SALIDA, "cuadro_5_8.tex")
+    with open(ruta, "w", encoding="utf-8", newline="\n") as f:
+        f.write(texto)
+    print(f"cuadro 5.8: {ruta} (dos tabular: alertas y detector; cuadro_5_8_detector.tex ya no se genera)", flush=True)
+    return [ruta]
 
 
 def main():

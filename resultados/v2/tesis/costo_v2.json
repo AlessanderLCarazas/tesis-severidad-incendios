@@ -1,0 +1,211 @@
+{
+ "fecha": "2026-12-06 23:53:07",
+ "metodo": "igual que e12 del cap. 5 (evaluacion_cap5.costo): un paso con lote 1, entrada aleatoria, dt 0.1 s, sin gradiente, 200 pasos de calentamiento y 2000 pasos medidos con perf_counter (sincronizando cuda en gpu); cfc, gru y lstm con metricas_sistema.medir y mamba con su paso recurrente (cache_inicial y paso); semilla 42 de cada modelo",
+ "pasos": 2000,
+ "calentamiento": 200,
+ "torch": "2.5.1+cu121",
+ "hilos_cpu": 8,
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+ "memoria_antes": {
+  "compromiso_libre_gb": 9.95,
+  "gpu_libre_mib": 3959.0,
+  "gpu_total_mib": 4096.0,
+  "prueba": "costo por paso de los modelos"
+ },
+ "modelos": {
+  "cfc": {
+   "pesos": "datos_ampliacion/v2/final/corridas/cfc_s42/final.pt",
+   "unidades": 64,
+   "n_x": 34,
+   "parametros": 46133,
+   "cpu": {
+    "mediana_ms": 0.18420000014884863,
+    "p95_ms": 0.22300500004348578,
+    "media_ms": 0.18927980001171818
+   },
+   "gpu": {
+    "mediana_ms": 0.716699999429693,
+    "p95_ms": 0.8956099994520627,
+    "media_ms": 0.7241792999857353
+   }
+  },
+  "gru": {
+   "pesos": "datos_ampliacion/v2/final/corridas/gru_s42/final.pt",
+   "unidades": 64,
+   "n_x": 34,
+   "parametros": 19829,
+   "cpu": {
+    "mediana_ms": 0.1579499999024847,
+    "p95_ms": 0.1983100001780258,
+    "media_ms": 0.15981860001193127
+   },
+   "gpu": {
+    "mediana_ms": 0.3968999999415246,
+    "p95_ms": 0.4683999995904742,
+    "media_ms": 0.4071993499878772
+   }
+  },
+  "lstm": {
+   "pesos": "datos_ampliacion/v2/final/corridas/lstm_s42/final.pt",
+   "unidades": 64,
+   "n_x": 34,
+   "parametros": 26293,
+   "cpu": {
+    "mediana_ms": 0.2807500000017171,
+    "p95_ms": 0.34824500016839005,
+    "media_ms": 0.2845273500015537
+   },
+   "gpu": {
+    "mediana_ms": 0.43210000012550154,
+    "p95_ms": 0.6609249994198761,
+    "media_ms": 0.4644815500018922
+   }
+  },
+  "mamba": {
+   "pesos": "datos_ampliacion/v2/final/corridas/mamba_s42/final.pt",
+   "unidades": 128,
+   "n_x": 34,
+   "parametros": 121845,
+   "cpu": {
+    "mediana_ms": 0.6968500006223621,
+    "p95_ms": 0.8022200001505553,
+    "media_ms": 0.6793165499948373
+   },
+   "gpu": {
+    "mediana_ms": 1.0329000001547683,
+    "p95_ms": 1.3677849998657619,
+    "media_ms": 1.083567250007036
+   }
+  }
+ },
+ "control_cap5": {
+  "descripcion": "los modelos de semilla 42 del cap. 5 medidos en la misma sesion, con sus valores de e12_costo.tex",
+  "parametros_iguales": {
+   "cfc": true,
+   "gru": true,
+   "lstm": true,
+   "mamba": true
+  },
+  "misma_sesion": {
+   "cfc": {
+    "pesos": "runs_fuego/modelos_escena_v2/final/cfc_s42/mejor.pt",
+    "unidades": 64,
+    "n_x": 34,
+    "parametros": 46133,
+    "cpu": {
+     "mediana_ms": 0.18149999959859997,
+     "p95_ms": 0.2454049995776586,
+     "media_ms": 0.19039559998145705
+    },
+    "gpu": {
+     "mediana_ms": 0.7469499996659579,
+     "p95_ms": 0.9189200002310827,
+     "media_ms": 0.7453134500005945
+    }
+   },
+   "gru": {
+    "pesos": "runs_fuego/modelos_final/final/gru_s42/mejor.pt",
+    "unidades": 64,
+    "n_x": 34,
+    "parametros": 19829,
+    "cpu": {
+     "mediana_ms": 0.15625000014551915,
+     "p95_ms": 0.18280000040249433,
+     "media_ms": 0.16027299999950628
+    },
+    "gpu": {
+     "mediana_ms": 0.40070000068226364,
+     "p95_ms": 0.5481499998040817,
+     "media_ms": 0.4207379999938894
+    }
+   },
+   "lstm": {
+    "pesos": "runs_fuego/modelos_escena_v2/final/lstm_s42/mejor.pt",
+    "unidades": 64,
+    "n_x": 34,
+    "parametros": 26293,
+    "cpu": {
+     "mediana_ms": 0.3221500001018285,
+     "p95_ms": 0.45923499960736075,
+     "media_ms": 0.33667499999546635
+    },
+    "gpu": {
+     "mediana_ms": 0.4106500000489177,
+     "p95_ms": 0.572310000370635,
+     "media_ms": 0.4370276000058766
+    }
+   },
+   "mamba": {
+    "pesos": "runs_fuego/cap5/mamba_busqueda/B_lr0.003/mamba_s42/mejor.pt",
+    "unidades": 64,
+    "n_x": 34,
+    "parametros": 35445,
+    "cpu": {
+     "mediana_ms": 0.5878000001757755,
+     "p95_ms": 0.7498049995774636,
+     "media_ms": 0.5980847999976504
+    },
+    "gpu": {
+     "mediana_ms": 1.0886999998547253,
+     "p95_ms": 1.4070100005938002,
+     "media_ms": 1.1082886999943184
+    }
+   }
+  },
+  "e12": {
+   "cfc": {
+    "parametros": 46133,
+    "cpu": {
+     "mediana_ms": 0.20775000302819535,
+     "p95_ms": 0.33091500190494116,
+     "media_ms": 0.2271713499831094
+    },
+    "gpu": {
+     "mediana_ms": 0.6653000018559396,
+     "p95_ms": 0.7585149985970929,
+     "media_ms": 0.6806379000627203
+    }
+   },
+   "gru": {
+    "parametros": 19829,
+    "cpu": {
+     "mediana_ms": 0.17150000348920003,
+     "p95_ms": 0.19402500001888254,
+     "media_ms": 0.17507229996772367
+    },
+    "gpu": {
+     "mediana_ms": 0.38499999936902896,
+     "p95_ms": 0.43732499761972576,
+     "media_ms": 0.39287899999908404
+    }
+   },
+   "lstm": {
+    "parametros": 26293,
+    "cpu": {
+     "mediana_ms": 0.23429999419022352,
+     "p95_ms": 0.30300000071292743,
+     "media_ms": 0.24432724985308596
+    },
+    "gpu": {
+     "mediana_ms": 0.3935999993700534,
+     "p95_ms": 0.5342050004401244,
+     "media_ms": 0.41096465008013183
+    }
+   },
+   "mamba": {
+    "parametros": 35445,
+    "cpu": {
+     "mediana_ms": 0.5352999978640582,
+     "p95_ms": 0.7245500015415018,
+     "media_ms": 0.5627218999215984
+    },
+    "gpu": {
+     "mediana_ms": 1.0174499984714203,
+     "p95_ms": 1.3864450047549324,
+     "media_ms": 1.0478789499611594
+    }
+   }
+  }
+ },
+ "segundos": 27.664902448654175
+}

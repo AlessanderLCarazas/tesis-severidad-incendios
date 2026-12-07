@@ -1,0 +1,636 @@
+{
+ "fecha": "2026-12-06 23:52:34",
+ "familia": "comparaciones pareadas entre modelos del cap. 5 (bloque fase F, 5 semillas y Mamba): gru - cfc, gru - gradient boosting, mamba - gru y mamba - cfc, en f1 macro y kappa, solo referencia de la ia, dentro de cada prueba (anterior sin fuga y nueva)",
+ "metodo": "bootstrap pareado por video con los mismos pesos para los dos modelos (1000 remuestreos, semilla 42, pesos_bootstrap de evaluacion_cap5.py), modelos temporales con sus 5 semillas promediadas (muestras_modelo), gradient boosting una corrida; p bilateral con aproximacion normal (p_normal); holm de evaluacion_cap5.py con alfa 0.05",
+ "holm_principal": "familia de las 16 comparaciones (8 por prueba); p_holm_prueba repite holm dentro de cada prueba (8)",
+ "alfa": 0.05,
+ "remuestreos": 1000,
+ "semilla_bootstrap": 42,
+ "comparaciones": 16,
+ "significativas_holm": 0,
+ "significativas_holm_prueba": {
+  "anterior_limpia": 0,
+  "nueva": 0
+ },
+ "ic_sin_el_cero": 2,
+ "fuentes": {
+  "metricas": "resultados/v2/prueba/metricas.json",
+  "sha256_metricas": "ae85bd75545d4a3f77ef6b9e5795c2f5ff8b765127127274e415955349f68eb8",
+  "referencias": "resultados/v2/tesis/referencias_v2.json",
+  "sha256_referencias": "42d52e0aa4055259022540fabbba444bf5f2911fb577915d8c890e9e2bb92e84",
+  "umbrales": "resultados/v2/final/umbrales.json"
+ },
+ "controles": {
+  "anterior_limpia": {
+   "temporales_contra_metricas_v2": {
+    "comparaciones": 460,
+    "dif_max": 0.0,
+    "igual": true
+   },
+   "gradient_boosting_contra_referencias_v2": {
+    "comparaciones": 21,
+    "dif_max": 0.0,
+    "igual": true
+   },
+   "ic_contra_cuadro_5_4": {
+    "comparaciones": 30,
+    "dif_max": 0.0,
+    "igual": true
+   },
+   "videos_fuego": 54,
+   "videos_sin_fuego": 32
+  },
+  "nueva": {
+   "temporales_contra_metricas_v2": {
+    "comparaciones": 460,
+    "dif_max": 0.0,
+    "igual": true
+   },
+   "gradient_boosting_contra_referencias_v2": {
+    "comparaciones": 21,
+    "dif_max": 0.0,
+    "igual": true
+   },
+   "ic_contra_cuadro_5_4": {
+    "comparaciones": 30,
+    "dif_max": 0.0,
+    "igual": true
+   },
+   "videos_fuego": 98,
+   "videos_sin_fuego": 40
+  }
+ },
+ "cap5_ia_misma_familia": [
+  {
+   "descripcion": "GRU - CfC, f1, IA (5 semillas)",
+   "punto": 0.06773964465612009,
+   "ic": [
+    -0.0038238316122909738,
+    0.1354141924831564
+   ],
+   "p": 0.0527341750912651,
+   "p_holm_global": 1.0,
+   "significativa_holm_bloque": false
+  },
+  {
+   "descripcion": "GRU - gradient boosting, f1, IA (5 semillas)",
+   "punto": 0.08365195739586989,
+   "ic": [
+    -0.002134932318311092,
+    0.15798176012144333
+   ],
+   "p": 0.04670649053416831,
+   "p_holm_global": 1.0,
+   "significativa_holm_bloque": false
+  },
+  {
+   "descripcion": "Mamba - GRU, f1, IA (5 semillas)",
+   "punto": -0.00038233243694740793,
+   "ic": [
+    -0.05779264531485486,
+    0.0497772422257192
+   ],
+   "p": 0.989196293868565,
+   "p_holm_global": 1.0,
+   "significativa_holm_bloque": false
+  },
+  {
+   "descripcion": "Mamba - CfC, f1, IA (5 semillas)",
+   "punto": 0.06735731221917268,
+   "ic": [
+    -0.010446214568340453,
+    0.1395677193112783
+   ],
+   "p": 0.08131880682128534,
+   "p_holm_global": 1.0,
+   "significativa_holm_bloque": false
+  },
+  {
+   "descripcion": "GRU - CfC, kappa, IA (5 semillas)",
+   "punto": 0.05282656025811461,
+   "ic": [
+    -0.04538379265920566,
+    0.14696087316618733
+   ],
+   "p": 0.2837672183578408,
+   "p_holm_global": 1.0,
+   "significativa_holm_bloque": false
+  },
+  {
+   "descripcion": "GRU - gradient boosting, kappa, IA (5 semillas)",
+   "punto": 0.092041394900085,
+   "ic": [
+    -0.04394741606065318,
+    0.2230818688599583
+   ],
+   "p": 0.1771271866347195,
+   "p_holm_global": 1.0,
+   "significativa_holm_bloque": false
+  },
+  {
+   "descripcion": "Mamba - GRU, kappa, IA (5 semillas)",
+   "punto": 0.015315242641215476,
+   "ic": [
+    -0.07333346836325574,
+    0.10117949631282157
+   ],
+   "p": 0.7388091546074667,
+   "p_holm_global": 1.0,
+   "significativa_holm_bloque": false
+  },
+  {
+   "descripcion": "Mamba - CfC, kappa, IA (5 semillas)",
+   "punto": 0.06814180289933008,
+   "ic": [
+    -0.03997693997983404,
+    0.17305310626633216
+   ],
+   "p": 0.21591087818414323,
+   "p_holm_global": 1.0,
+   "significativa_holm_bloque": false
+  }
+ ],
+ "pruebas": [
+  {
+   "prueba": "anterior_limpia",
+   "descripcion": "gru - cfc, f1, ia, prueba anterior sin fuga",
+   "x": "gru",
+   "y": "cfc",
+   "metrica": "f1",
+   "corridas_x": 5,
+   "corridas_y": 5,
+   "x_punto": 0.4810812719494367,
+   "x_ic": [
+    0.40732670157173057,
+    0.5465874183839796
+   ],
+   "y_punto": 0.46316102912625806,
+   "y_ic": [
+    0.39221849991190616,
+    0.5198906224427372
+   ],
+   "punto": 0.01792024282317861,
+   "ic": [
+    -0.0372166926562809,
+    0.0686916908817462
+   ],
+   "p": 0.5071408844398864,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "significativa_sin_correccion": false,
+   "p_holm_prueba": 1.0,
+   "significativa_holm_prueba": false
+  },
+  {
+   "prueba": "anterior_limpia",
+   "descripcion": "gru - gradient boosting, f1, ia, prueba anterior sin fuga",
+   "x": "gru",
+   "y": "gradient boosting",
+   "metrica": "f1",
+   "corridas_x": 5,
+   "corridas_y": 1,
+   "x_punto": 0.4810812719494367,
+   "x_ic": [
+    0.40732670157173057,
+    0.5465874183839796
+   ],
+   "y_punto": 0.46694998279977296,
+   "y_ic": [
+    0.39091767247639614,
+    0.554009769789393
+   ],
+   "punto": 0.014131289149663717,
+   "ic": [
+    -0.06654226878023624,
+    0.09115186792154621
+   ],
+   "p": 0.7253716981196572,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "significativa_sin_correccion": false,
+   "p_holm_prueba": 1.0,
+   "significativa_holm_prueba": false
+  },
+  {
+   "prueba": "anterior_limpia",
+   "descripcion": "mamba - gru, f1, ia, prueba anterior sin fuga",
+   "x": "mamba",
+   "y": "gru",
+   "metrica": "f1",
+   "corridas_x": 5,
+   "corridas_y": 5,
+   "x_punto": 0.5130475029907773,
+   "x_ic": [
+    0.43318257989359443,
+    0.5840324445851478
+   ],
+   "y_punto": 0.4810812719494367,
+   "y_ic": [
+    0.40732670157173057,
+    0.5465874183839796
+   ],
+   "punto": 0.03196623104134061,
+   "ic": [
+    -0.02521617011591823,
+    0.08146308720523555
+   ],
+   "p": 0.24072466777613677,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "significativa_sin_correccion": false,
+   "p_holm_prueba": 1.0,
+   "significativa_holm_prueba": false
+  },
+  {
+   "prueba": "anterior_limpia",
+   "descripcion": "mamba - cfc, f1, ia, prueba anterior sin fuga",
+   "x": "mamba",
+   "y": "cfc",
+   "metrica": "f1",
+   "corridas_x": 5,
+   "corridas_y": 5,
+   "x_punto": 0.5130475029907773,
+   "x_ic": [
+    0.43318257989359443,
+    0.5840324445851478
+   ],
+   "y_punto": 0.46316102912625806,
+   "y_ic": [
+    0.39221849991190616,
+    0.5198906224427372
+   ],
+   "punto": 0.04988647386451922,
+   "ic": [
+    -0.010582735155996411,
+    0.10875720154360052
+   ],
+   "p": 0.10266471055568305,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "significativa_sin_correccion": false,
+   "p_holm_prueba": 0.8213176844454644,
+   "significativa_holm_prueba": false
+  },
+  {
+   "prueba": "anterior_limpia",
+   "descripcion": "gru - cfc, kappa, ia, prueba anterior sin fuga",
+   "x": "gru",
+   "y": "cfc",
+   "metrica": "kappa",
+   "corridas_x": 5,
+   "corridas_y": 5,
+   "x_punto": 0.3583682013536067,
+   "x_ic": [
+    0.23010607085047366,
+    0.4849459926974542
+   ],
+   "y_punto": 0.3682560643755766,
+   "y_ic": [
+    0.24040945613114217,
+    0.4858687294517946
+   ],
+   "punto": -0.009887863021969923,
+   "ic": [
+    -0.1015105265611737,
+    0.08266854180232934
+   ],
+   "p": 0.827985749549369,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "significativa_sin_correccion": false,
+   "p_holm_prueba": 1.0,
+   "significativa_holm_prueba": false
+  },
+  {
+   "prueba": "anterior_limpia",
+   "descripcion": "gru - gradient boosting, kappa, ia, prueba anterior sin fuga",
+   "x": "gru",
+   "y": "gradient boosting",
+   "metrica": "kappa",
+   "corridas_x": 5,
+   "corridas_y": 1,
+   "x_punto": 0.3583682013536067,
+   "x_ic": [
+    0.23010607085047366,
+    0.4849459926974542
+   ],
+   "y_punto": 0.31485495415159126,
+   "y_ic": [
+    0.20302828756878444,
+    0.4381717149024902
+   ],
+   "punto": 0.04351324720201544,
+   "ic": [
+    -0.06606593133450961,
+    0.1591197926494881
+   ],
+   "p": 0.46836873927550204,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "significativa_sin_correccion": false,
+   "p_holm_prueba": 1.0,
+   "significativa_holm_prueba": false
+  },
+  {
+   "prueba": "anterior_limpia",
+   "descripcion": "mamba - gru, kappa, ia, prueba anterior sin fuga",
+   "x": "mamba",
+   "y": "gru",
+   "metrica": "kappa",
+   "corridas_x": 5,
+   "corridas_y": 5,
+   "x_punto": 0.40579802892888744,
+   "x_ic": [
+    0.2742947777808407,
+    0.5332711703265408
+   ],
+   "y_punto": 0.3583682013536067,
+   "y_ic": [
+    0.23010607085047366,
+    0.4849459926974542
+   ],
+   "punto": 0.04742982757528075,
+   "ic": [
+    -0.033092846259548094,
+    0.12264672136341732
+   ],
+   "p": 0.23530557178897515,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "significativa_sin_correccion": false,
+   "p_holm_prueba": 1.0,
+   "significativa_holm_prueba": false
+  },
+  {
+   "prueba": "anterior_limpia",
+   "descripcion": "mamba - cfc, kappa, ia, prueba anterior sin fuga",
+   "x": "mamba",
+   "y": "cfc",
+   "metrica": "kappa",
+   "corridas_x": 5,
+   "corridas_y": 5,
+   "x_punto": 0.40579802892888744,
+   "x_ic": [
+    0.2742947777808407,
+    0.5332711703265408
+   ],
+   "y_punto": 0.3682560643755766,
+   "y_ic": [
+    0.24040945613114217,
+    0.4858687294517946
+   ],
+   "punto": 0.037541964553310825,
+   "ic": [
+    -0.046676016508697224,
+    0.12212930227246005
+   ],
+   "p": 0.3802641658891006,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "significativa_sin_correccion": false,
+   "p_holm_prueba": 1.0,
+   "significativa_holm_prueba": false
+  },
+  {
+   "prueba": "nueva",
+   "descripcion": "gru - cfc, f1, ia, prueba nueva",
+   "x": "gru",
+   "y": "cfc",
+   "metrica": "f1",
+   "corridas_x": 5,
+   "corridas_y": 5,
+   "x_punto": 0.6000524417999663,
+   "x_ic": [
+    0.48592531358089897,
+    0.6480426770917104
+   ],
+   "y_punto": 0.5384262676403357,
+   "y_ic": [
+    0.38582627269222614,
+    0.6412892020039099
+   ],
+   "punto": 0.061626174159630565,
+   "ic": [
+    -0.026868011384158265,
+    0.1432593519896431
+   ],
+   "p": 0.1709861680782958,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "significativa_sin_correccion": false,
+   "p_holm_prueba": 0.9072688584146889,
+   "significativa_holm_prueba": false
+  },
+  {
+   "prueba": "nueva",
+   "descripcion": "gru - gradient boosting, f1, ia, prueba nueva",
+   "x": "gru",
+   "y": "gradient boosting",
+   "metrica": "f1",
+   "corridas_x": 5,
+   "corridas_y": 1,
+   "x_punto": 0.6000524417999663,
+   "x_ic": [
+    0.48592531358089897,
+    0.6480426770917104
+   ],
+   "y_punto": 0.5478989834810338,
+   "y_ic": [
+    0.35886914910133627,
+    0.6813950754587156
+   ],
+   "punto": 0.05215345831893248,
+   "ic": [
+    -0.08236013810931245,
+    0.17721422253443625
+   ],
+   "p": 0.4399439348033405,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "significativa_sin_correccion": false,
+   "p_holm_prueba": 1.0,
+   "significativa_holm_prueba": false
+  },
+  {
+   "prueba": "nueva",
+   "descripcion": "mamba - gru, f1, ia, prueba nueva",
+   "x": "mamba",
+   "y": "gru",
+   "metrica": "f1",
+   "corridas_x": 5,
+   "corridas_y": 5,
+   "x_punto": 0.5589940498852921,
+   "x_ic": [
+    0.41037578469312647,
+    0.6255866011378847
+   ],
+   "y_punto": 0.6000524417999663,
+   "y_ic": [
+    0.48592531358089897,
+    0.6480426770917104
+   ],
+   "punto": -0.0410583919146742,
+   "ic": [
+    -0.09411440482639251,
+    -0.006015035178600356
+   ],
+   "p": 0.06536333861862498,
+   "p_holm": 0.9804500792793747,
+   "significativa_holm": false,
+   "significativa_sin_correccion": true,
+   "p_holm_prueba": 0.45754337033037484,
+   "significativa_holm_prueba": false
+  },
+  {
+   "prueba": "nueva",
+   "descripcion": "mamba - cfc, f1, ia, prueba nueva",
+   "x": "mamba",
+   "y": "cfc",
+   "metrica": "f1",
+   "corridas_x": 5,
+   "corridas_y": 5,
+   "x_punto": 0.5589940498852921,
+   "x_ic": [
+    0.41037578469312647,
+    0.6255866011378847
+   ],
+   "y_punto": 0.5384262676403357,
+   "y_ic": [
+    0.38582627269222614,
+    0.6412892020039099
+   ],
+   "punto": 0.020567782244956367,
+   "ic": [
+    -0.07402614821081512,
+    0.08098866758606901
+   ],
+   "p": 0.6019639718991812,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "significativa_sin_correccion": false,
+   "p_holm_prueba": 1.0,
+   "significativa_holm_prueba": false
+  },
+  {
+   "prueba": "nueva",
+   "descripcion": "gru - cfc, kappa, ia, prueba nueva",
+   "x": "gru",
+   "y": "cfc",
+   "metrica": "kappa",
+   "corridas_x": 5,
+   "corridas_y": 5,
+   "x_punto": 0.6704172791335686,
+   "x_ic": [
+    0.3878919953132486,
+    0.7942690563835508
+   ],
+   "y_punto": 0.556235011358576,
+   "y_ic": [
+    0.20621769229356368,
+    0.7661781296660211
+   ],
+   "punto": 0.11418226777499263,
+   "ic": [
+    -0.037512510736749875,
+    0.24481112236469788
+   ],
+   "p": 0.15121147640244814,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "significativa_sin_correccion": false,
+   "p_holm_prueba": 0.9072688584146889,
+   "significativa_holm_prueba": false
+  },
+  {
+   "prueba": "nueva",
+   "descripcion": "gru - gradient boosting, kappa, ia, prueba nueva",
+   "x": "gru",
+   "y": "gradient boosting",
+   "metrica": "kappa",
+   "corridas_x": 5,
+   "corridas_y": 1,
+   "x_punto": 0.6704172791335686,
+   "x_ic": [
+    0.3878919953132486,
+    0.7942690563835508
+   ],
+   "y_punto": 0.5054557672813422,
+   "y_ic": [
+    0.15196989704536581,
+    0.7791096757879225
+   ],
+   "punto": 0.1649615118522264,
+   "ic": [
+    -0.0610382680043763,
+    0.35003349710294307
+   ],
+   "p": 0.16909654262776375,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "significativa_sin_correccion": false,
+   "p_holm_prueba": 0.9072688584146889,
+   "significativa_holm_prueba": false
+  },
+  {
+   "prueba": "nueva",
+   "descripcion": "mamba - gru, kappa, ia, prueba nueva",
+   "x": "mamba",
+   "y": "gru",
+   "metrica": "kappa",
+   "corridas_x": 5,
+   "corridas_y": 5,
+   "x_punto": 0.57104843321339,
+   "x_ic": [
+    0.23526439798309937,
+    0.738213125226452
+   ],
+   "y_punto": 0.6704172791335686,
+   "y_ic": [
+    0.3878919953132486,
+    0.7942690563835508
+   ],
+   "punto": -0.09936884592017858,
+   "ic": [
+    -0.19276437201280835,
+    -0.03351688525945457
+   ],
+   "p": 0.01712103120206665,
+   "p_holm": 0.2739364992330664,
+   "significativa_holm": false,
+   "significativa_sin_correccion": true,
+   "p_holm_prueba": 0.1369682496165332,
+   "significativa_holm_prueba": false
+  },
+  {
+   "prueba": "nueva",
+   "descripcion": "mamba - cfc, kappa, ia, prueba nueva",
+   "x": "mamba",
+   "y": "cfc",
+   "metrica": "kappa",
+   "corridas_x": 5,
+   "corridas_y": 5,
+   "x_punto": 0.57104843321339,
+   "x_ic": [
+    0.23526439798309937,
+    0.738213125226452
+   ],
+   "y_punto": 0.556235011358576,
+   "y_ic": [
+    0.20621769229356368,
+    0.7661781296660211
+   ],
+   "punto": 0.014813421854814046,
+   "ic": [
+    -0.15071999206293704,
+    0.11095935604641893
+   ],
+   "p": 0.8263324326950603,
+   "p_holm": 1.0,
+   "significativa_holm": false,
+   "significativa_sin_correccion": false,
+   "p_holm_prueba": 1.0,
+   "significativa_holm_prueba": false
+  }
+ ],
+ "segundos": 22.804024696350098
+}

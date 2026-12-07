@@ -2,3 +2,5 @@
 {"compromiso_libre_gb": 2.6, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "control del cap. 5"}
 {"compromiso_libre_gb": 2.64, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "referencias con la particion v2"}
 {"compromiso_libre_gb": 2.73, "gpu_libre_mib": 3962.0, "gpu_total_mib": 4096.0, "prueba": "tablas y figuras"}
+{"compromiso_libre_gb": 10.04, "gpu_libre_mib": 3959.0, "gpu_total_mib": 4096.0, "prueba": "holm entre modelos (familia del cap. 5)"}
+{"compromiso_libre_gb": 9.95, "gpu_libre_mib": 3959.0, "gpu_total_mib": 4096.0, "prueba": "costo por paso de los modelos"}

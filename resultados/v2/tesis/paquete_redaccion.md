@@ -10,11 +10,11 @@ fecha: 2026-12-06. armado a partir de los archivos que se citan en cada seccion;
 - ic 95 %: bootstrap de videos, 1000 remuestreos, semilla 42. holm al 5 % dentro de la familia de la ia de cada experimento.
 - nivel por segundo: nivel por fotograma con los umbrales de coral 0.5 / 0.5, histeresis de 2 s y mayoria de los fotogramas de cada segundo; un segundo sin fotogramas cuenta como controlado.
 - ewt = t_inc - t_alerta (segundos): positivo = la alerta llega antes del paso a incontrolado; negativo = despues.
-- numeracion supuesta (confirmarla en overleaf): cuadro 4.3, cuadros 5.4 y 5.5, figura 5.1, cuadro 5.6, figura 5.2, cuadro 5.8.
+- numeracion supuesta (confirmarla en overleaf): cuadro 4.3, cuadros 5.4 y 5.5, figura 5.1, cuadro 5.6, figura 5.2, cuadro 5.7, cuadro 5.8.
 
 ## 1. archivos para la tesis
 
-todos en `resultados/v2/tesis/`. los .tex son solo el `tabular` (como los del cap. 5), con coma decimal, tildes y mayusculas.
+todos en `resultados/v2/tesis/`. los .tex son solo el `tabular` (como los del cap. 5), con coma decimal, tildes y mayusculas; el cuadro 5.8 trae dos `tabular` en el mismo archivo.
 
 | cuadro o figura | archivo | lo genera |
 |---|---|---|
@@ -24,11 +24,15 @@ todos en `resultados/v2/tesis/`. los .tex son solo el `tabular` (como los del ca
 | figura 5.1 (map contra tiou) | `figura_5_1_prueba_anterior_sin_fuga.pdf`, `figura_5_1_prueba_nueva.pdf` (y .png) | `resultados/v2/cuadros_tesis_v2.py` |
 | cuadro 5.6 (ablaciones) | `cuadro_5_6.tex` | `resultados/v2/tesis_ablacion_robustez_figlib.py` |
 | figura 5.2 (fotogramas quitados) | `figura_5_2.pdf` (y .png) | `resultados/v2/tesis_ablacion_robustez_figlib.py` |
-| cuadro 5.8 (figlib) | `cuadro_5_8.tex` (alerta) y `cuadro_5_8_detector.tex` (detector por imagen) | `resultados/v2/tesis_ablacion_robustez_figlib.py` |
+| cuadro 5.7 (costo por paso del modelo temporal) | `cuadro_5_7.tex` | `resultados/v2/holm_costo_v2.py costo` |
+| cuadro 5.8 (figlib) | `cuadro_5_8.tex` (dos `tabular`: (a) alerta y (b) detector por imagen) | `resultados/v2/tesis_ablacion_robustez_figlib.py` |
+| holm entre modelos (texto, sin cuadro) | `holm_modelos.md` y `holm_modelos.json` | `resultados/v2/holm_costo_v2.py holm` |
 
 - cuadro 5.6: columnas gru y cfc en la prueba anterior sin fuga y en la prueba nueva (antes eran referencia ia y humana). el `$^{*}$` marca las diferencias significativas con holm; poner en la leyenda: "* significativa con holm sobre las 40 comparaciones".
 - figura 5.2: dos paneles (prueba anterior sin fuga y prueba nueva), f1 macro contra el porcentaje de fotogramas quitados, linea = media de 5 semillas, banda = +- 1 desviacion. los 4 modelos, sin reentrenar.
-- cuadro 5.8: el cap. 5 no tenia .tex de figlib; se armo con el mismo estilo. la parte del detector es la misma imagen por imagen que antes (no depende del modelo temporal); si en la tesis va un solo cuadro, se puede dejar solo `cuadro_5_8.tex` y citar el detector en el texto.
+- cuadro 5.7: mismas columnas que `e12_costo.tex` del cap. 5 (modelo, parametros, cpu y gpu, mediana y p95 en ms).
+- cuadro 5.8: el cap. 5 no tenia .tex de figlib; se armo con el mismo estilo. un solo archivo con dos `tabular` uno debajo del otro, cada uno con su rotulo en letra pequena: "(a) Alertas del sistema en las secuencias de FIgLib" y "(b) Detector por imagen" (separados con `\par\medskip`). se usa con `\input{cuadro_5_8}` dentro de un solo `table` con `\centering` y una sola leyenda que explique (a) y (b). la parte del detector es la misma imagen por imagen que antes (no depende del modelo temporal).
+- `cuadro_5_8_detector.tex` (de una version anterior de este paquete) ya no se usa ni se genera: su contenido esta en la parte (b) de `cuadro_5_8.tex`.
 
 ## 2. etiquetado (cap. 4)
 
@@ -274,10 +278,39 @@ prueba nueva (40 sin fuego, 71 controlados, 1 pasa a incontrolado):
 - el error de tau de la prueba nueva sale de 1 video (el unico que pasa a incontrolado).
 - con alfa 0.05 (secundario), prueba anterior sin fuga: falsas alarmas sin fuego 0 en los 4 modelos; en controlados cfc 0.007 +- 0.015, gru 0.015 +- 0.018, lstm 0.000, mamba 0.089 +- 0.038; propagacion con alerta cfc 0.356 +- 0.130, gru 0.422 +- 0.130, lstm 0.393 +- 0.098, mamba 0.756 +- 0.060; ewt mediana cfc -43.7 +- 37.6, gru -36.3 +- 24.6, lstm -28.0 +- 13.8, mamba -7.1 +- 2.3 s.
 
-### 8.4 holm de la familia de la ia en las pruebas
+### 8.4 holm entre modelos (misma familia del cap. 5, solo referencia de la ia)
 
-- la unica familia de holm declarada sobre las pruebas es `resultados/v2/tesis/holm_ia.json`: 16 comparaciones (f1, kappa, f1 binario y f1 de propagacion de los 4 modelos) en la prueba anterior sin fuga, alfa 0.05; 0 significativas (el p de holm mas bajo es 0.525, kappa de cfc).
-- ojo: esas 16 comparaciones son modelos de la fase 3 contra los del cap. 5 anterior. si el cap. 5 nuevo no compara con el anterior, esta familia no aplica y no queda ninguna prueba de hipotesis sobre los resultados de las pruebas (no se declararon comparaciones entre modelos de la fase 3). en ese caso, los resultados de las pruebas se reportan con media, desviacion e ic, sin holm.
+fuentes: `resultados/v2/tesis/holm_modelos.md` y `holm_modelos.json`; script `resultados/v2/holm_costo_v2.py holm`.
+
+- familia (decidida por el usuario el 2026-12-06): las mismas comparaciones pareadas entre modelos del cap. 5 (bloque "fase F, 5 semillas y Mamba"): gru - cfc, gru - gradient boosting, mamba - gru y mamba - cfc, en f1 macro y kappa lineal, dentro de cada prueba. con una sola referencia (ia) y dos pruebas son 16 comparaciones (8 por prueba).
+- metodo (el mismo del cap. 5): bootstrap pareado por video, los dos modelos con los mismos remuestreos (1000, semilla 42); cada modelo temporal con sus 5 semillas promediadas en cada remuestreo, gradient boosting con su unica corrida; p bilateral con aproximacion normal; holm al 5 %.
+- holm principal: sobre las 16. como chequeo, holm dentro de cada prueba (8): cambia los p pero no el resultado.
+- controles: las 20 corridas de cada prueba reproducen `resultados/v2/prueba/metricas.json` (460 valores por prueba, diferencia 0); gradient boosting reproduce `referencias_v2.json` (21 valores por prueba, diferencia 0); los puntos e ic de f1 y kappa de los 5 modelos son los de los cuadros 5.4 (diferencia 0).
+- resultado: **0 de 16 significativas con holm** (0 de 8 en cada prueba con holm dentro de la prueba).
+
+| prueba | comparacion | metrica | x | y | diferencia x - y [ic 95 %] | p | p holm (16) | p holm (8, dentro de la prueba) |
+|---|---|---|---|---|---|---|---|---|
+| anterior sin fuga | gru - cfc | f1 | 0.481 | 0.463 | +0.018 [-0.037, +0.069] | 0.507 | 1.000 | 1.000 |
+| anterior sin fuga | gru - gradient boosting | f1 | 0.481 | 0.467 | +0.014 [-0.067, +0.091] | 0.725 | 1.000 | 1.000 |
+| anterior sin fuga | mamba - gru | f1 | 0.513 | 0.481 | +0.032 [-0.025, +0.081] | 0.241 | 1.000 | 1.000 |
+| anterior sin fuga | mamba - cfc | f1 | 0.513 | 0.463 | +0.050 [-0.011, +0.109] | 0.103 | 1.000 | 0.821 |
+| anterior sin fuga | gru - cfc | kappa | 0.358 | 0.368 | -0.010 [-0.102, +0.083] | 0.828 | 1.000 | 1.000 |
+| anterior sin fuga | gru - gradient boosting | kappa | 0.358 | 0.315 | +0.044 [-0.066, +0.159] | 0.468 | 1.000 | 1.000 |
+| anterior sin fuga | mamba - gru | kappa | 0.406 | 0.358 | +0.047 [-0.033, +0.123] | 0.235 | 1.000 | 1.000 |
+| anterior sin fuga | mamba - cfc | kappa | 0.406 | 0.368 | +0.038 [-0.047, +0.122] | 0.380 | 1.000 | 1.000 |
+| nueva | gru - cfc | f1 | 0.600 | 0.538 | +0.062 [-0.027, +0.143] | 0.171 | 1.000 | 0.907 |
+| nueva | gru - gradient boosting | f1 | 0.600 | 0.548 | +0.052 [-0.082, +0.177] | 0.440 | 1.000 | 1.000 |
+| nueva | mamba - gru | f1 | 0.559 | 0.600 | -0.041 [-0.094, -0.006] | 0.065 | 0.980 | 0.458 |
+| nueva | mamba - cfc | f1 | 0.559 | 0.538 | +0.021 [-0.074, +0.081] | 0.602 | 1.000 | 1.000 |
+| nueva | gru - cfc | kappa | 0.670 | 0.556 | +0.114 [-0.038, +0.245] | 0.151 | 1.000 | 0.907 |
+| nueva | gru - gradient boosting | kappa | 0.670 | 0.505 | +0.165 [-0.061, +0.350] | 0.169 | 1.000 | 0.907 |
+| nueva | mamba - gru | kappa | 0.571 | 0.670 | -0.099 [-0.193, -0.034] | 0.017 | 0.274 | 0.137 |
+| nueva | mamba - cfc | kappa | 0.571 | 0.556 | +0.015 [-0.151, +0.111] | 0.826 | 1.000 | 1.000 |
+
+- x e y son las medias de las 5 semillas (gradient boosting: una corrida), las mismas de las secciones 8.1 y 8.2.
+- antes de corregir, 2 de 16 ic no contienen el cero: mamba - gru en la prueba nueva, en f1 y en kappa (gru mejor que mamba). con holm no queda ninguna. en f1 el ic (percentil) no contiene el cero pero el p normal es 0.065: la distribucion bootstrap de esa diferencia es asimetrica; se reportan los dos tal como salen.
+- lectura literal: en ninguna de las dos pruebas hay una diferencia entre modelos que sobreviva a holm. el orden de los modelos cambia de una prueba a otra (mamba arriba en la anterior sin fuga, gru arriba en la nueva).
+- `holm_ia.json` (16 comparaciones de la fase 3 contra el cap. 5 anterior, 0 significativas) queda solo como registro; no es la familia de este capitulo.
 
 ## 9. ablaciones (cuadro 5.6)
 
@@ -405,9 +438,28 @@ alerta (media y desviacion de las 5 semillas):
 - diagnostico del dt (`diagnostico_dt.json`): en la primera imagen de cada secuencia (sin historia), el mismo vector de descriptores (diferencia 0) con el dt real (60 s) y con dt = 0.1 s. gru_s43 (umbral 0.467, el mas bajo de las 20 corridas): riesgo mediano 0.530 con dt = 60 s y 0.147 con dt = 0.1 s; alerta en 60 de 60 secuencias con dt real y en 0 de 60 con dt = 0.1 s. ninguna otra corrida alerta en la primera imagen con ninguno de los dos dt.
 - lectura literal: en figlib no se forman trayectorias de fuego (el humo es lejano y el detector casi no ve llama), asi que la cfc nunca alerta; las pocas alertas de gru, lstm y mamba vienen de un dt de 60 s, muy fuera del rango de los videos (muestreados a unos 10 fps, dt de 0.1 s), y no del humo. es un cambio de dominio (humo a kilometros, una imagen por minuto).
 
-## 12. eficiencia
+## 12. eficiencia (cuadro 5.7)
 
-fuentes: `resultados/v2/final/corridas/<corrida>/metricas.json`, `resultados/v2/prueba/inferencia.json`, `resultados/v2/figlib/resumen.json`.
+fuentes: `resultados/v2/tesis/costo_v2.json` y `cuadro_5_7.tex` (script `resultados/v2/holm_costo_v2.py costo`), `resultados/v2/final/corridas/<corrida>/metricas.json`, `resultados/v2/prueba/inferencia.json`, `resultados/v2/figlib/resumen.json`.
+
+### 12.1 costo por paso en vivo (cuadro 5.7)
+
+- metodo igual al de `e12_costo.tex` del cap. 5: un paso recurrente con lote 1 (un fotograma nuevo con el estado anterior), entrada aleatoria, dt de 0.1 s, sin gradiente; 200 pasos de calentamiento y 2 000 medidos; mediana y percentil 95 en ms. cfc, gru y lstm con `metricas_sistema.medir`; mamba con su paso recurrente (`cache_inicial` y `paso`). un modelo por tipo (semilla 42).
+- equipo: rtx 3050 ti laptop (4 gb), 8 hilos de cpu, pytorch 2.5.1+cu121. medido el 2026-12-06 con 9.95 gb de memoria libre y la gpu sin otra carga.
+
+| modelo | parametros | cpu, mediana (ms) | cpu, p95 (ms) | gpu, mediana (ms) | gpu, p95 (ms) |
+|---|---|---|---|---|---|
+| cfc | 46 133 | 0.184 | 0.223 | 0.717 | 0.896 |
+| gru | 19 829 | 0.158 | 0.198 | 0.397 | 0.468 |
+| lstm | 26 293 | 0.281 | 0.348 | 0.432 | 0.661 |
+| mamba | 121 845 | 0.697 | 0.802 | 1.033 | 1.368 |
+
+- cfc, gru y lstm tienen 64 unidades; mamba, 128 (configuracion elegida en el ajuste, seccion 5).
+- control del metodo: en la misma sesion se midieron tambien los modelos de semilla 42 del cap. 5 anterior; tienen los mismos parametros que `e12_costo.tex` y tiempos parecidos a los de entonces (cpu, mediana: cfc 0.181, gru 0.156, lstm 0.322, mamba 0.588 ms). la medicion varia hasta unos 0.09 ms entre sesiones con el mismo modelo (lstm en cpu: 0.234 en e12 y 0.322 hoy), asi que diferencias de ese tamano entre filas no se deben leer.
+- lectura literal: un paso del modelo temporal cuesta menos de 0.3 ms en cpu para cfc, gru y lstm y menos de 0.8 ms para mamba; en gpu todos estan entre 0.4 y 1.1 ms (con lote 1 la gpu no es mas rapida que la cpu). a 10 fps hay 100 ms por fotograma; el paso mas lento (mamba en gpu) usa 1.03 ms en mediana y 1.37 ms en p95, es decir, alrededor del 1 % de ese tiempo.
+- alcance: el cuadro mide solo el modelo temporal. el detector, el seguimiento, la camara y los descriptores son los mismos del cap. 5 (no se reentrenaron ni cambiaron); los fps del sistema completo no se midieron de nuevo con los modelos nuevos.
+
+### 12.2 entrenamiento e inferencia por lotes
 
 | modelo | parametros | memoria gpu maxima al entrenar (mib) | s por epoca (union, gpu) | min por corrida | inferencia por lotes en gpu, prueba anterior (51 076 fotogramas, mediana de 5 corridas) |
 |---|---|---|---|---|---|
@@ -416,9 +468,8 @@ fuentes: `resultados/v2/final/corridas/<corrida>/metricas.json`, `resultados/v2/
 | cfc | 46 133 | 416 | 5.73 | 5.67 | 1.648 s |
 | mamba | 121 845 | 2 556 a 2 560 | 8.48 | 6.15 | 0.469 s |
 
-- la inferencia por lotes procesa muchas secuencias en paralelo: no es la velocidad en vivo.
+- la inferencia por lotes procesa muchas secuencias en paralelo: no es la velocidad en vivo (para eso, seccion 12.1).
 - sistema en vivo con los 20 modelos a la vez en figlib: 18.7 s por secuencia de unas 80 imagenes, pero incluye 2 pasadas extra de yolo por imagen (a 640 y 1280) para las columnas del detector; no sirve como medida de velocidad.
-- **no hay medicion de la velocidad del sistema en vivo (fps por etapa) con los modelos nuevos.** si el cap. 5 la necesita, hay que medirla (ver seccion 14).
 
 ## 13. limitaciones que salen de estos datos
 
@@ -430,9 +481,14 @@ fuentes: `resultados/v2/final/corridas/<corrida>/metricas.json`, `resultados/v2/
 - la ablacion f (sin compensacion de camara) no se corrio con los modelos nuevos.
 - figlib: dt de 60 s fuera del rango de entrenamiento; ninguna trayectoria de fuego.
 
-## 14. decisiones pendientes para el usuario
+## 14. decisiones
 
-1. holm de las pruebas: la familia de la ia que existe (16) compara con el cap. 5 anterior (seccion 8.4). o se reporta sin holm, o se declara otra familia (por ejemplo, cfc contra gru, lstm y mamba) antes de calcularla; con la regla de no decidir nada con la prueba, una familia nueva tendria que quedar escrita antes de mirar sus p.
-2. eficiencia en vivo: medirla con los modelos nuevos (unos minutos con un script nuevo en `resultados/v2/`, sobre videos de calibracion) o no reportar fps.
-3. cuadro 5.8: uno o dos `tabular` (alerta y detector).
+tomadas por el usuario el 2026-12-06:
+
+1. holm de las pruebas: la misma familia de comparaciones pareadas entre modelos del cap. 5, dentro de cada prueba y solo con la referencia de la ia (16 comparaciones). calculada en la seccion 8.4: 0 de 16 significativas.
+2. eficiencia en vivo: medida con los modelos nuevos igual que el e12 del cap. 5; va como cuadro 5.7 (seccion 12.1).
+3. cuadro 5.8: dos `tabular` dentro del mismo cuadro (`cuadro_5_8.tex`, seccion 1).
+
+pendiente:
+
 4. numeracion de cuadros y figuras: confirmarla en overleaf.
